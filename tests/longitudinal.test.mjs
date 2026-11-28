@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {longitudinal} from '../src/longitudinal.mjs';import {Campaign} from '../templates/web/campaign.mjs';import {required} from '../src/controls.mjs';
+test('LONG-001 paired longitudinal replay and budget',()=>{const r=longitudinal({seeds:[0,1],stages:3});assert.equal(r.runs.length,4);for(const x of r.runs){assert.equal(x.replay,true);assert.equal(x.completed,3);assert.equal(x.rows[0].damage,1);assert.equal(x.rows[1].damage,x.policy==='forge'?2:1);}assert.throws(()=>longitudinal({seeds:[0,0]}));const t=longitudinal({seeds:[0],stages:2,limit:1});assert.ok(t.runs.every(x=>x.rows[0].status==='TIMEOUT'&&x.completed===0));});
+test('LONG-002 world view is detached and camera gate preserved',()=>{const g=new Campaign();const w=g.worldView();w.p.hp=0;assert.notEqual(g.worldView().p.hp,0);assert.match(required['CAM-001'][0],/camera bounds/);assert.match(required['CAMPAIGN-001'][0],/combat rewards/);});

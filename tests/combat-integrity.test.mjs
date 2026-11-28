@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {createRun,tick,config} from '../templates/web/runtime.mjs';
+import {auditActions} from '../src/action-audit.mjs';
+import {actionTick,counterDamage} from '../templates/web/actions.mjs';
+import {guardTick,resolveGuard} from '../templates/web/defense.mjs';
+test('INT-001 rejects delayed action debit',()=>{const s=createRun(42,{...config,enemyIntelligence:true,defense:true,counterplay:true,actionLedger:true});tick(s,{dodge:true});tick(s,{});auditActions(s);const x=structuredClone(s);x.actionLedger.entries[1].tick=2;assert.throws(()=>auditActions(x),/missing debit/);});
+test('INT-002 resource and counterplay boundaries',()=>{for(const [kind,cost,active,recovery] of [['dodge',35,6,12],['parry',20,3,15]]){for(const energy of [cost-1,cost,100]){const p={phase:'idle',stamina:energy,x:0,y:0,facing:{x:1,y:0}};assert.equal(actionTick(p,{[kind]:true}),energy>=cost);assert.equal(p.stamina,energy>=cost?energy-cost:energy);if(energy<cost)continue;assert.equal(p.action.remaining,active);for(let i=0;i<active;i++)actionTick(p,{});assert.equal(p.action.kind,'recovery');assert.equal(p.action.remaining,recovery);assert.equal(counterDamage(p,{x:1,y:0},2).damage,2);}}const p={phase:'idle',stamina:100,x:0,y:0,facing:{x:1,y:0}};guardTick(p,{});assert.equal(p.stamina,100);guardTick(p,{guard:true});assert.equal(resolveGuard(p,{x:-1,y:0},2),2);assert.equal(resolveGuard(p,{x:1,y:0},2),1);assert.equal(p.stamina,75);});

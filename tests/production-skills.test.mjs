@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {catalog} from '../src/skill-engine.mjs';import {productionPlan,diagnose} from '../src/production-skills.mjs';
+test('all fifteen production contracts bind real tools',()=>{const {roles}=catalog();assert.equal(roles.length,15);for(const r of roles){const p=productionPlan(r.id);assert.ok(p.tools.includes(p.diagnostic));assert.ok(p.tools.includes(p.baseline));assert.equal(p.target.execution,'NOT_AUTHORIZED');}});
+test('unknown skill and cross-domain execution rejected',()=>{assert.throws(()=>productionPlan('unknown'));assert.throws(()=>diagnose('gameplay','release:production'));});

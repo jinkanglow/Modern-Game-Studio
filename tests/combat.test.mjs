@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {hitbox} from '../templates/web/combat.mjs';import {config,validate,replay} from '../templates/web/runtime.mjs';import {playSeed} from '../templates/web/autoplayer.mjs';
+test('CMB-003 directional geometry rejects rear targets',()=>{const map={w:5,h:5,cells:Array(25).fill(1)},p={x:2,y:2,facing:{x:1,y:0}};assert.ok(hitbox(p,{x:3,y:2,hp:1},map,{arc:120}));assert.ok(!hitbox(p,{x:1,y:2,hp:1},map,{arc:120}));assert.ok(!hitbox(p,{x:3,y:2,hp:0},map));});
+test('CMB-004 combat parameter bounds',()=>{for(const c of [{arc:361},{damage:3},{enemyCooldown:0}])assert.throws(()=>validate({...config,...c}));});
+test('BAL-001 strategy and configuration replay',()=>{for(const policy of ['objective','aggressive','cautious']){const c={...config,arc:120,damage:2};const {state,inputs}=playSeed(42,{config:c,policy,limit:1800});assert.deepEqual(replay(42,inputs,c),state)}});

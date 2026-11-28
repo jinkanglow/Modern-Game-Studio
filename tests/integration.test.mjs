@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {compile,defaultProject} from '../templates/web/compiler.mjs';
+import {createRun,tick,replay,config} from '../templates/web/runtime.mjs';
+import {pack,restore} from '../templates/web/persistence.mjs';
+import {rng} from '../templates/web/game.mjs';
+import {astar,sweptMove} from '../templates/web/systems.mjs';
+test('IR-001 compile and resolve profile',()=>{assert.deepEqual(compile(defaultProject),config);assert.throws(()=>compile({...defaultProject,active:'missing'}));assert.throws(()=>compile({...defaultProject,profiles:[...defaultProject.profiles,...defaultProject.profiles]}));assert.throws(()=>compile({...defaultProject,profiles:[{id:'default',runtime:{...config,speed:-1}}]}))});
+test('INT-001 seeded integrated simulation and replay',()=>{for(let seed=0;seed<30;seed++){const r=rng(seed),inputs=Array.from({length:1800},()=>({right:r()<.4,left:r()<.4,up:r()<.4,down:r()<.4,attack:r()<.15}));const s=createRun(seed);for(const i of inputs)tick(s,i);assert.deepEqual(s,replay(seed,inputs));}});
+test('INT-002 complete key and exit flow using movement',()=>{const s=createRun(42);for(const e of s.enemies)e.hp=0;for(const goal of [s.map.key,s.map.exit]){const path=astar(s.map,Math.floor(s.p.y)*s.map.w+Math.floor(s.p.x),goal);for(const k of path.slice(1)){const x=k%s.map.w+.5,y=Math.floor(k/s.map.w)+.5;for(let j=0;j<21&&s.status==='playing';j++){const dx=x-s.p.x,dy=y-s.p.y;if(Math.hypot(dx,dy)<.026)break;tick(s,{right:dx>.026,left:dx<-.026,down:dy>.026,up:dy<-.026});}}}assert.equal(s.key,true);assert.equal(s.status,'won')});
+test('SAVE-001 damaged and unsupported records rejected',async()=>{const inputs=[{right:true}],s=replay(42,inputs),r=await pack(s,inputs);await assert.rejects(restore(null));await assert.rejects(restore({...r,payload:{...r.payload,version:99}}));await assert.rejects(restore({...r,sha256:'0'}));assert.deepEqual((await restore(r)).state,s)});
+test('COL-003 randomized wall sweeps and invalid displacement',()=>{const r=rng(88),map={w:5,h:3,cells:[0,0,0,0,0,0,1,1,0,0,0,0,0,0,0]};for(let i=0;i<1000;i++){const p={x:1.3+r()*1.4,y:1.5,hp:5},s={p,enemies:[],map,c:config};sweptMove(s,p,(r()-.5)*100,0);assert.ok(p.x>=1.22-1e-8&&p.x<=2.78+1e-8);assert.throws(()=>sweptMove(s,p,NaN,0));}});
