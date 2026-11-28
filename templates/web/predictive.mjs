@@ -1,0 +1,5 @@
+// Exact discrete transition model for the current Arena, not continuous physics.
+export const move=(x,dx)=>Math.max(0,Math.min(10,x+Math.max(-1,Math.min(1,dx))*.1));
+export const advance=x=>(x+.07)%10;
+export const contact=(a,b)=>Math.abs(a-b)<.15;
+export function predictive(s,horizon=30){if(!Number.isSafeInteger(horizon)||horizon<1||horizon>120)throw Error('horizon');const x=s.world.get(s.player,'position').x, hazards=s.world.query('hazard','position').map(id=>s.world.get(id,'position').x);const candidates=[0,-1,1].map(dx=>{let p=x,hs=[...hazards],hits=0,first=horizon+1,clearance=10;for(let t=1;t<=Math.min(horizon,s.duration-s.tick);t++){p=move(p,dx);hs=hs.map(advance);for(const h of hs)clearance=Math.min(clearance,Math.abs(h-p));const next=hs.filter(h=>!contact(h,p));if(next.length!==hs.length){hits+=hs.length-next.length;first=Math.min(first,t)}hs=next}return {dx,hits,first,clearance}});candidates.sort((a,b)=>a.hits-b.hits||b.first-a.first||b.clearance-a.clearance||Math.abs(a.dx)-Math.abs(b.dx));return {dx:candidates[0].dx,candidates}}

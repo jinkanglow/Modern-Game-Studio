@@ -1,0 +1,1 @@
+<!doctype html><meta charset="utf-8"><title>Combat qualification arena</title><button id="attack">Attack</button><output id="hp"></output><script type="module">import {hit} from './combat.mjs';let s={hp:10,seen:[]},i=0;const draw=()=>document.querySelector('#hp').textContent=s.hp;document.querySelector('#attack').onclick=()=>{s=hit(s,++i);draw()};draw();</script>

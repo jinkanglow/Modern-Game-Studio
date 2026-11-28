@@ -1,0 +1,187 @@
+[
+  {
+    "id": "gameplay-observed",
+    "skill": "gameplay",
+    "symptom": "combat timing",
+    "requires": [
+      "reproduced",
+      "domain-isolated"
+    ],
+    "tool": "autoplay",
+    "repair": "Reproduce with fixed inputs; change one parameter; compare first divergence."
+  },
+  {
+    "id": "procedural-observed",
+    "skill": "procedural",
+    "symptom": "map connectivity",
+    "requires": [
+      "reproduced",
+      "domain-isolated"
+    ],
+    "tool": "cross",
+    "repair": "Preserve failing seed; validate topology; replay a witness."
+  },
+  {
+    "id": "qa-observed",
+    "skill": "qa",
+    "symptom": "regression",
+    "requires": [
+      "reproduced",
+      "domain-isolated"
+    ],
+    "tool": "test:isolated",
+    "repair": "Add a failing regression before repair; rerun targeted and full tests."
+  },
+  {
+    "id": "game-balance-observed",
+    "skill": "game-balance",
+    "symptom": "difficulty",
+    "requires": [
+      "reproduced",
+      "domain-isolated"
+    ],
+    "tool": "balance",
+    "repair": "Compare baseline and intervention; reserve holdout seeds."
+  },
+  {
+    "id": "game-ai-observed",
+    "skill": "game-ai",
+    "symptom": "npc",
+    "requires": [
+      "reproduced",
+      "domain-isolated"
+    ],
+    "tool": "plan",
+    "repair": "Replay witness; compare independent search; inspect pruning."
+  },
+  {
+    "id": "game-design-observed",
+    "skill": "game-design",
+    "symptom": "core loop",
+    "requires": [
+      "reproduced",
+      "domain-isolated"
+    ],
+    "tool": "feedback",
+    "repair": "Prototype smallest change and observe actual player behavior."
+  },
+  {
+    "id": "economy-campaign-observed",
+    "skill": "economy-campaign",
+    "symptom": "inflation",
+    "requires": [
+      "reproduced",
+      "domain-isolated"
+    ],
+    "tool": "economy",
+    "repair": "Test conservation, retries, growth targets and shock scenarios."
+  },
+  {
+    "id": "presentation-assets-observed",
+    "skill": "presentation-assets",
+    "symptom": "animation",
+    "requires": [
+      "reproduced",
+      "domain-isolated"
+    ],
+    "tool": "verify:build",
+    "repair": "Verify manifest and inspect actual rendered scene."
+  },
+  {
+    "id": "runtime-performance-observed",
+    "skill": "runtime-performance",
+    "symptom": "fps",
+    "requires": [
+      "reproduced",
+      "domain-isolated"
+    ],
+    "tool": "performance",
+    "repair": "Compare same workload and hardware; inspect tail latency and memory slope."
+  },
+  {
+    "id": "storage-authority-observed",
+    "skill": "storage-authority",
+    "symptom": "save",
+    "requires": [
+      "reproduced",
+      "domain-isolated"
+    ],
+    "tool": "runtime:wal",
+    "repair": "Inject failure at commit boundaries; reconcile after restart."
+  },
+  {
+    "id": "input-replay-observed",
+    "skill": "input-replay",
+    "symptom": "replay",
+    "requires": [
+      "reproduced",
+      "domain-isolated"
+    ],
+    "tool": "runtime:input",
+    "repair": "Record seed and inputs; compare state at first divergent tick."
+  },
+  {
+    "id": "release-engineering-observed",
+    "skill": "release-engineering",
+    "symptom": "release",
+    "requires": [
+      "reproduced",
+      "domain-isolated"
+    ],
+    "tool": "verify:build",
+    "repair": "Verify artifact and run release gates; preserve blocked statuses."
+  },
+  {
+    "id": "architecture-observed",
+    "skill": "architecture",
+    "symptom": "architecture",
+    "requires": [
+      "reproduced",
+      "domain-isolated"
+    ],
+    "tool": "mutation",
+    "repair": "Identify invariant and smallest ownership repair; test conflicting writes."
+  },
+  {
+    "id": "operations-observed",
+    "skill": "operations",
+    "symptom": "overload",
+    "requires": [
+      "reproduced",
+      "domain-isolated"
+    ],
+    "tool": "runtime:debt",
+    "repair": "Measure sustained workload and recovery; test interruption on disposable data."
+  },
+  {
+    "id": "engineering-toolbox-observed",
+    "skill": "engineering-toolbox",
+    "symptom": "tool selection",
+    "requires": [
+      "reproduced",
+      "domain-isolated"
+    ],
+    "tool": "check:toolbox-v162",
+    "repair": "Inspect registered argv and report; route to domain owner."
+  },
+  {
+    "id": "combat-input",
+    "skill": "gameplay",
+    "symptom": "boss unfair",
+    "requires": [
+      "input dropped"
+    ],
+    "tool": "autoplay",
+    "repair": "Repair input capture before tuning."
+  },
+  {
+    "id": "combat-timing",
+    "skill": "gameplay",
+    "symptom": "boss unfair",
+    "requires": [
+      "attack timing divergence"
+    ],
+    "tool": "combat:divergence",
+    "repair": "Compare fixed input attack timelines."
+  }
+]

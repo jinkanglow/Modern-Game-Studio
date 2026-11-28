@@ -1,0 +1,400 @@
+{
+  "gameplay": {
+    "problem": "Combat feels unfair or controls fail",
+    "diagnosis": "Separate input latency, collision, attack timing and damage authority.",
+    "triggers": [
+      "combat timing",
+      "hitbox",
+      "input delay"
+    ],
+    "baseline": "check:gameplay",
+    "diagnostic": "autoplay",
+    "repair": "Reproduce with fixed inputs; change one parameter; compare first divergence.",
+    "boundary": "Do not reduce enemy HP before checking avoidability.",
+    "tools": [
+      "check:gameplay",
+      "autoplay",
+      "tactical",
+      "encounter",
+      "arena",
+      "combat:divergence",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "decisionRule": "Compare telegraph, damage and recovery; never infer successful parry from win."
+  },
+  "procedural": {
+    "problem": "Generated level cannot be completed",
+    "diagnosis": "Distinguish unreachable geometry from search budget exhaustion.",
+    "triggers": [
+      "map connectivity",
+      "seed",
+      "solvability"
+    ],
+    "baseline": "check:procedural",
+    "diagnostic": "cross",
+    "repair": "Preserve failing seed; validate topology; replay a witness.",
+    "boundary": "UNKNOWN is not unsolvable.",
+    "tools": [
+      "check:procedural",
+      "design",
+      "validation",
+      "cross",
+      "solver:certification",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "decisionRule": "Hold seed fixed when comparing route and reward placement."
+  },
+  "qa": {
+    "problem": "Regression or intermittent failure",
+    "diagnosis": "Find the smallest failing sequence and distinguish flaky environment from deterministic defect.",
+    "triggers": [
+      "regression",
+      "flaky",
+      "fault"
+    ],
+    "baseline": "check:qa",
+    "diagnostic": "test:isolated",
+    "repair": "Add a failing regression before repair; rerun targeted and full tests.",
+    "boundary": "Do not delete or weaken assertions to pass.",
+    "tools": [
+      "check:qa",
+      "test:isolated",
+      "quality",
+      "verify",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "decisionRule": "Assert costs, outcomes and unchanged replay inputs where appropriate."
+  },
+  "game-balance": {
+    "problem": "Dominant strategy or unfair difficulty",
+    "diagnosis": "Compare matched seeds and policies; separate win rate from strategy diversity.",
+    "triggers": [
+      "difficulty",
+      "dominant strategy",
+      "tuning"
+    ],
+    "baseline": "check:game-balance",
+    "diagnostic": "balance",
+    "repair": "Compare baseline and intervention; reserve holdout seeds.",
+    "boundary": "Do not optimize win rate alone.",
+    "tools": [
+      "check:game-balance",
+      "balance",
+      "adaptive",
+      "pressure",
+      "defense",
+      "combat:divergence",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "decisionRule": "Compare wins, HP, time and resource opportunity cost; report dominated policies."
+  },
+  "game-ai": {
+    "problem": "NPC stuck or impossible encounter",
+    "diagnosis": "Separate perception, action constraints, search and execution.",
+    "triggers": [
+      "npc",
+      "pathfinding",
+      "solver"
+    ],
+    "baseline": "check:game-ai",
+    "diagnostic": "plan",
+    "repair": "Replay witness; compare independent search; inspect pruning.",
+    "boundary": "Budget exhaustion is UNKNOWN.",
+    "tools": [
+      "check:game-ai",
+      "plan",
+      "strategy",
+      "tactical",
+      "solver:certification",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "decisionRule": "Separate policy failure from unavailable mechanics; count actual counters."
+  },
+  "game-design": {
+    "problem": "Core loop feels repetitive",
+    "diagnosis": "Identify player decision, feedback, reward and opportunity cost.",
+    "triggers": [
+      "core loop",
+      "progression",
+      "feedback"
+    ],
+    "baseline": "check:game-design",
+    "diagnostic": "feedback",
+    "repair": "Prototype smallest change and observe actual player behavior.",
+    "boundary": "Simulation cannot establish enjoyment.",
+    "tools": [
+      "check:game-design",
+      "design",
+      "feedback",
+      "pipeline",
+      "experiment",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "decisionRule": "Require a decision with competing benefits and costs, not merely a new button."
+  },
+  "economy-campaign": {
+    "problem": "Inflation, grind or duplicate rewards",
+    "diagnosis": "Separate mint, burn, transfer and progression; reconcile balances.",
+    "triggers": [
+      "inflation",
+      "reward",
+      "economy"
+    ],
+    "baseline": "check:economy-campaign",
+    "diagnostic": "economy",
+    "repair": "Test conservation, retries, growth targets and shock scenarios.",
+    "boundary": "Equal levels do not prove economic balance.",
+    "tools": [
+      "check:economy-campaign",
+      "economy",
+      "rewards",
+      "campaign",
+      "longitudinal",
+      "economy:adaptive",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "decisionRule": "Compare equipment branches from the same pre-purchase state."
+  },
+  "presentation-assets": {
+    "problem": "Missing asset or unclear feedback",
+    "diagnosis": "Separate asset availability, loading, rendering and perceptual readability.",
+    "triggers": [
+      "animation",
+      "assets",
+      "rendering"
+    ],
+    "baseline": "check:presentation-assets",
+    "diagnostic": "verify:build",
+    "repair": "Verify manifest and inspect actual rendered scene.",
+    "boundary": "Build integrity is not visual quality.",
+    "tools": [
+      "check:presentation-assets",
+      "build",
+      "verify:build",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "decisionRule": "Show telegraph and stamina; test readable feedback with humans separately."
+  },
+  "runtime-performance": {
+    "problem": "Frame drops or memory growth",
+    "diagnosis": "Measure latency distribution and allocations before changing architecture.",
+    "triggers": [
+      "fps",
+      "latency",
+      "memory"
+    ],
+    "baseline": "check:runtime-performance",
+    "diagnostic": "performance",
+    "repair": "Compare same workload and hardware; inspect tail latency and memory slope.",
+    "boundary": "Headless timing is not browser frame timing.",
+    "tools": [
+      "check:runtime-performance",
+      "performance",
+      "memory",
+      "runtime:hotpath",
+      "runtime:stability",
+      "runtime:wall",
+      "runtime:allocation",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "decisionRule": "Measure frame cost before changing simulation or rendering."
+  },
+  "storage-authority": {
+    "problem": "Lost save or duplicate transaction",
+    "diagnosis": "Trace authoritative writer, commit boundary and idempotency key.",
+    "triggers": [
+      "save",
+      "transaction",
+      "recovery"
+    ],
+    "baseline": "check:storage-authority",
+    "diagnostic": "runtime:wal",
+    "repair": "Inject failure at commit boundaries; reconcile after restart.",
+    "boundary": "Never run destructive tests on player saves.",
+    "tools": [
+      "check:storage-authority",
+      "runtime:wal",
+      "runtime:wal-lifecycle",
+      "runtime:authority",
+      "runtime:archive-stream",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "decisionRule": "Keep purchase and reward authority in Campaign and Economy."
+  },
+  "input-replay": {
+    "problem": "Replay diverges or input is lost",
+    "diagnosis": "Separate capture order, tick assignment, simulation and persistence.",
+    "triggers": [
+      "replay",
+      "input buffering",
+      "determinism"
+    ],
+    "baseline": "check:input-replay",
+    "diagnostic": "runtime:input",
+    "repair": "Record seed and inputs; compare state at first divergent tick.",
+    "boundary": "Do not compare only final score.",
+    "tools": [
+      "check:input-replay",
+      "runtime:input",
+      "runtime:unified-input",
+      "runtime:async-intents",
+      "runtime:input-paced",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "decisionRule": "Record policy-generated inputs and compare replay on identical config."
+  },
+  "release-engineering": {
+    "problem": "Build or release candidate",
+    "diagnosis": "Separate build integrity, regression, deployment and independent evidence.",
+    "triggers": [
+      "release",
+      "build",
+      "deployment"
+    ],
+    "baseline": "check:release-engineering",
+    "diagnostic": "verify:build",
+    "repair": "Verify artifact and run release gates; preserve blocked statuses.",
+    "boundary": "Never deploy automatically.",
+    "tools": [
+      "check:release-engineering",
+      "verify:build",
+      "release:production",
+      "verify:attestation",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "decisionRule": "Do not treat scripted wins as release qualification."
+  },
+  "architecture": {
+    "problem": "State duplication or difficult change",
+    "diagnosis": "Trace ownership and mutation paths before adding abstractions.",
+    "triggers": [
+      "architecture",
+      "ownership",
+      "mutation"
+    ],
+    "baseline": "check:architecture",
+    "diagnostic": "mutation",
+    "repair": "Identify invariant and smallest ownership repair; test conflicting writes.",
+    "boundary": "Do not introduce ECS or event bus without measured need.",
+    "tools": [
+      "check:architecture",
+      "mutation",
+      "stateful",
+      "mutation:combat",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "decisionRule": "Reuse existing action controller and equipment definitions."
+  },
+  "operations": {
+    "problem": "Overload or slow recovery",
+    "diagnosis": "Separate queue debt, maintenance, service latency and recovery.",
+    "triggers": [
+      "overload",
+      "maintenance",
+      "incident"
+    ],
+    "baseline": "check:operations",
+    "diagnostic": "runtime:debt",
+    "repair": "Measure sustained workload and recovery; test interruption on disposable data.",
+    "boundary": "Average latency cannot establish deadline compliance.",
+    "tools": [
+      "check:operations",
+      "runtime:stabilization",
+      "runtime:debt",
+      "runtime:overload",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "decisionRule": "Preserve pause and restore behavior under new controls."
+  },
+  "engineering-toolbox": {
+    "problem": "Unknown tool or cross-domain task",
+    "diagnosis": "Choose by evidence required, prerequisites and scope rather than tool count.",
+    "triggers": [
+      "tool selection",
+      "benchmark",
+      "sandbox"
+    ],
+    "baseline": "check:toolbox-v162",
+    "diagnostic": "check:toolbox-v162",
+    "repair": "Inspect registered argv and report; route to domain owner.",
+    "boundary": "Never execute untrusted project commands automatically.",
+    "tools": [
+      "acceleration",
+      "data-benchmark",
+      "end-to-end",
+      "lifecycle:demo",
+      "play",
+      "release",
+      "robustness",
+      "roster",
+      "runner",
+      "runtime:adaptive",
+      "runtime:admit",
+      "runtime:commitment-paired",
+      "runtime:controlled",
+      "runtime:host",
+      "runtime:input-durable",
+      "runtime:input-million",
+      "runtime:input-mixed",
+      "runtime:input-pipeline",
+      "runtime:input-scale",
+      "runtime:qualification",
+      "runtime:repeated",
+      "runtime:stress",
+      "runtime:tournament",
+      "runtime:wal-million",
+      "runtime:wal-paired",
+      "sandbox",
+      "storage:group",
+      "test",
+      "check:toolbox-v162",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "decisionRule": "Select paired campaign experiment for strategy questions, transaction trace for duplication."
+  }
+}

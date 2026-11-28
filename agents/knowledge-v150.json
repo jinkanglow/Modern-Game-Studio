@@ -1,0 +1,446 @@
+[
+  {
+    "id": "K150-gameplay",
+    "skill": "gameplay",
+    "principle": "Measure input response separately from presentation",
+    "source": "Game Feel",
+    "locator": "Input Metrics; Response Metrics",
+    "trigger": [
+      "combat",
+      "movement",
+      "gameplay",
+      "\u6218\u6597",
+      "\u79fb\u52a8"
+    ],
+    "tools": [
+      "check:gameplay",
+      "autoplay",
+      "tactical",
+      "encounter",
+      "arena"
+    ],
+    "required": [
+      "check:gameplay"
+    ],
+    "boundary": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "Block qualification; inspect failing assertion and rerun after repair.",
+    "execute": [
+      "autoplay"
+    ]
+  },
+  {
+    "id": "K150-procedural",
+    "skill": "procedural",
+    "principle": "Validate reachable objectives across seeds",
+    "source": "Existing PCG-001",
+    "locator": "prior repository rule; not re-extracted",
+    "trigger": [
+      "map",
+      "dungeon",
+      "level",
+      "procedural",
+      "\u5730\u56fe",
+      "\u5173\u5361"
+    ],
+    "tools": [
+      "check:procedural",
+      "design",
+      "validation",
+      "cross"
+    ],
+    "required": [
+      "check:procedural"
+    ],
+    "boundary": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "Block qualification; inspect failing assertion and rerun after repair.",
+    "execute": []
+  },
+  {
+    "id": "K150-qa",
+    "skill": "qa",
+    "principle": "Iterate prototypes using observed playtest outcomes",
+    "source": "Game Design Workshop",
+    "locator": "Playtesting and Iterative Design",
+    "trigger": [
+      "test",
+      "quality",
+      "regression",
+      "\u6d4b\u8bd5",
+      "\u8d28\u91cf"
+    ],
+    "tools": [
+      "check:qa",
+      "test:isolated",
+      "quality",
+      "verify"
+    ],
+    "required": [
+      "check:qa"
+    ],
+    "boundary": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "Block qualification; inspect failing assertion and rerun after repair.",
+    "execute": []
+  },
+  {
+    "id": "K150-game-balance",
+    "skill": "game-balance",
+    "principle": "Separate difficulty, progression and initial conditions",
+    "source": "Game Balance",
+    "locator": "Kinds of Game Balance",
+    "trigger": [
+      "balance",
+      "difficulty",
+      "tuning",
+      "\u5e73\u8861",
+      "\u96be\u5ea6"
+    ],
+    "tools": [
+      "check:game-balance",
+      "balance",
+      "adaptive",
+      "pressure",
+      "defense"
+    ],
+    "required": [
+      "check:game-balance"
+    ],
+    "boundary": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "Block qualification; inspect failing assertion and rerun after repair.",
+    "execute": [
+      "balance"
+    ]
+  },
+  {
+    "id": "K150-game-ai",
+    "skill": "game-ai",
+    "principle": "Use explicit state transitions and measure decision cost",
+    "source": "Game Programming Patterns",
+    "locator": "State; Update Method",
+    "trigger": [
+      "ai",
+      "npc",
+      "enemy",
+      "behavior",
+      "\u4eba\u5de5\u667a\u80fd",
+      "\u654c\u4eba"
+    ],
+    "tools": [
+      "check:game-ai",
+      "plan",
+      "strategy",
+      "tactical"
+    ],
+    "required": [
+      "check:game-ai"
+    ],
+    "boundary": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "Block qualification; inspect failing assertion and rerun after repair.",
+    "execute": []
+  },
+  {
+    "id": "K150-game-design",
+    "skill": "game-design",
+    "principle": "Test prototypes before expanding mechanics",
+    "source": "Game Design Workshop",
+    "locator": "Types of Digital Prototypes",
+    "trigger": [
+      "design",
+      "mechanics",
+      "prototype",
+      "\u8bbe\u8ba1",
+      "\u673a\u5236"
+    ],
+    "tools": [
+      "check:game-design",
+      "design",
+      "feedback",
+      "pipeline",
+      "experiment"
+    ],
+    "required": [
+      "check:game-design"
+    ],
+    "boundary": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "Block qualification; inspect failing assertion and rerun after repair.",
+    "execute": []
+  },
+  {
+    "id": "K150-economy-campaign",
+    "skill": "economy-campaign",
+    "principle": "Measure progression separately from initial conditions",
+    "source": "Game Balance",
+    "locator": "Balanced Progression",
+    "trigger": [
+      "economy",
+      "reward",
+      "campaign",
+      "\u7ecf\u6d4e",
+      "\u5956\u52b1",
+      "\u6218\u5f79"
+    ],
+    "tools": [
+      "check:economy-campaign",
+      "economy",
+      "rewards",
+      "campaign",
+      "longitudinal"
+    ],
+    "required": [
+      "check:economy-campaign"
+    ],
+    "boundary": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "Block qualification; inspect failing assertion and rerun after repair.",
+    "execute": []
+  },
+  {
+    "id": "K150-presentation-assets",
+    "skill": "presentation-assets",
+    "principle": "Measure polish independently of input response",
+    "source": "Game Feel",
+    "locator": "input, response, context, polish",
+    "trigger": [
+      "animation",
+      "audio",
+      "art",
+      "assets",
+      "ui",
+      "\u52a8\u753b",
+      "\u97f3\u9891",
+      "\u7f8e\u672f",
+      "\u754c\u9762"
+    ],
+    "tools": [
+      "check:presentation-assets",
+      "build",
+      "verify:build"
+    ],
+    "required": [
+      "check:presentation-assets"
+    ],
+    "boundary": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "Block qualification; inspect failing assertion and rerun after repair.",
+    "execute": []
+  },
+  {
+    "id": "K150-runtime-performance",
+    "skill": "runtime-performance",
+    "principle": "Measure frame and response time before optimization",
+    "source": "Game Feel",
+    "locator": "response time discussion",
+    "trigger": [
+      "performance",
+      "latency",
+      "memory",
+      "benchmark",
+      "\u6027\u80fd",
+      "\u5ef6\u8fdf",
+      "\u5185\u5b58"
+    ],
+    "tools": [
+      "check:runtime-performance",
+      "performance",
+      "memory",
+      "runtime:hotpath",
+      "runtime:stability",
+      "runtime:wall",
+      "runtime:allocation"
+    ],
+    "required": [
+      "check:runtime-performance"
+    ],
+    "boundary": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "Block qualification; inspect failing assertion and rerun after repair.",
+    "execute": [
+      "performance"
+    ]
+  },
+  {
+    "id": "K150-storage-authority",
+    "skill": "storage-authority",
+    "principle": "Separate state changes from presentation and verify recovery",
+    "source": "Game Programming Patterns",
+    "locator": "Command; State; project-specific recovery extension",
+    "trigger": [
+      "wal",
+      "storage",
+      "archive",
+      "recovery",
+      "authority",
+      "\u5b58\u50a8",
+      "\u6062\u590d",
+      "\u5f52\u6863"
+    ],
+    "tools": [
+      "check:storage-authority",
+      "runtime:wal",
+      "runtime:wal-lifecycle",
+      "runtime:authority",
+      "runtime:archive-stream"
+    ],
+    "required": [
+      "check:storage-authority"
+    ],
+    "boundary": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "Block qualification; inspect failing assertion and rerun after repair.",
+    "execute": []
+  },
+  {
+    "id": "K150-input-replay",
+    "skill": "input-replay",
+    "principle": "Represent input actions as commands independent of physical input mapping; replay verification is a project-specific extension.",
+    "source": "Game Programming Patterns",
+    "locator": "Command / Configuring Input (PDF pages 20\u201345 inspected)",
+    "trigger": [
+      "input",
+      "replay",
+      "deterministic",
+      "\u8f93\u5165",
+      "\u56de\u653e"
+    ],
+    "tools": [
+      "check:input-replay",
+      "runtime:input",
+      "runtime:unified-input",
+      "runtime:async-intents",
+      "runtime:input-paced"
+    ],
+    "required": [
+      "check:input-replay"
+    ],
+    "boundary": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "Block qualification; inspect failing assertion and rerun after repair.",
+    "execute": []
+  },
+  {
+    "id": "K150-release-engineering",
+    "skill": "release-engineering",
+    "principle": "Require actual build verification before release",
+    "source": "project engineering policy",
+    "locator": "not book-derived",
+    "trigger": [
+      "release",
+      "build",
+      "attestation",
+      "\u53d1\u5e03",
+      "\u6784\u5efa"
+    ],
+    "tools": [
+      "check:release-engineering",
+      "verify:build",
+      "release:production",
+      "verify:attestation"
+    ],
+    "required": [
+      "check:release-engineering"
+    ],
+    "boundary": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "Block qualification; inspect failing assertion and rerun after repair.",
+    "execute": [
+      "verify:build"
+    ]
+  },
+  {
+    "id": "K150-architecture",
+    "skill": "architecture",
+    "principle": "Choose components and queues only where decoupling is needed",
+    "source": "Game Programming Patterns",
+    "locator": "Component; Event Queue",
+    "trigger": [
+      "architecture",
+      "refactor",
+      "mutation",
+      "state",
+      "\u67b6\u6784",
+      "\u91cd\u6784",
+      "\u72b6\u6001"
+    ],
+    "tools": [
+      "check:architecture",
+      "mutation",
+      "stateful",
+      "mutation:combat"
+    ],
+    "required": [
+      "check:architecture"
+    ],
+    "boundary": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "Block qualification; inspect failing assertion and rerun after repair.",
+    "execute": []
+  },
+  {
+    "id": "K150-operations",
+    "skill": "operations",
+    "principle": "Separate update sequencing from asynchronous work",
+    "source": "Game Programming Patterns",
+    "locator": "Game Loop; Event Queue",
+    "trigger": [
+      "worker",
+      "scheduler",
+      "maintenance",
+      "fault",
+      "\u8c03\u5ea6",
+      "\u7ef4\u62a4",
+      "\u6545\u969c"
+    ],
+    "tools": [
+      "check:operations",
+      "runtime:stabilization",
+      "runtime:debt",
+      "runtime:overload"
+    ],
+    "required": [
+      "check:operations"
+    ],
+    "boundary": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "Block qualification; inspect failing assertion and rerun after repair.",
+    "execute": []
+  },
+  {
+    "id": "K150-engineering-toolbox",
+    "skill": "engineering-toolbox",
+    "principle": "Measure before selecting optimization patterns",
+    "source": "Game Programming Patterns",
+    "locator": "Architecture, Performance, and Games",
+    "trigger": [
+      "tool",
+      "benchmark",
+      "experiment",
+      "\u5de5\u5177",
+      "\u5b9e\u9a8c"
+    ],
+    "tools": [
+      "acceleration",
+      "data-benchmark",
+      "end-to-end",
+      "lifecycle:demo",
+      "play",
+      "release",
+      "robustness",
+      "roster",
+      "runner",
+      "runtime:adaptive",
+      "runtime:admit",
+      "runtime:commitment-paired",
+      "runtime:controlled",
+      "runtime:host",
+      "runtime:input-durable",
+      "runtime:input-million",
+      "runtime:input-mixed",
+      "runtime:input-pipeline",
+      "runtime:input-scale",
+      "runtime:qualification",
+      "runtime:repeated",
+      "runtime:stress",
+      "runtime:tournament",
+      "runtime:wal-million",
+      "runtime:wal-paired",
+      "sandbox",
+      "storage:group",
+      "test"
+    ],
+    "required": [],
+    "boundary": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "Block qualification; inspect failing assertion and rerun after repair.",
+    "execute": []
+  }
+]

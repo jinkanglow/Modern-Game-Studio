@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "active": "default",
+  "profiles": [
+    {
+      "id": "default",
+      "runtime": {
+        "version": 1,
+        "tickHz": 60,
+        "speed": 3,
+        "radius": 0.22,
+        "windup": 12,
+        "active": 6,
+        "recovery": 18,
+        "buffer": 8,
+        "enemySpeed": 1.4
+      }
+    },
+    {
+      "id": "directional",
+      "runtime": {
+        "version": 1,
+        "tickHz": 60,
+        "speed": 3,
+        "radius": 0.22,
+        "windup": 12,
+        "active": 6,
+        "recovery": 18,
+        "buffer": 8,
+        "enemySpeed": 1.4,
+        "arc": 120
+      }
+    },
+    {
+      "id": "intelligent",
+      "runtime": {
+        "version": 1,
+        "tickHz": 60,
+        "speed": 3,
+        "radius": 0.22,
+        "windup": 12,
+        "active": 6,
+        "recovery": 18,
+        "buffer": 8,
+        "enemySpeed": 1.4,
+        "enemyIntelligence": true,
+        "authoritative": true,
+        "arc": 120
+      }
+    },
+    {
+      "id": "mixed",
+      "runtime": {
+        "version": 1,
+        "tickHz": 60,
+        "speed": 3,
+        "radius": 0.22,
+        "windup": 12,
+        "active": 6,
+        "recovery": 18,
+        "buffer": 8,
+        "enemySpeed": 1.4,
+        "enemyIntelligence": true,
+        "authoritative": true,
+        "arc": 120
+      },
+      "encounter": "mixed"
+    }
+  ],
+  "registry": {
+    "entities": {
+      "guard": {
+        "hp": 2,
+        "speed": 1.4,
+        "cost": 1,
+        "weapon": "claw",
+        "behavior": "watch"
+      },
+      "heavy": {
+        "hp": 5,
+        "speed": 1,
+        "cost": 4,
+        "weapon": "axe",
+        "behavior": "watch"
+      },
+      "swift": {
+        "hp": 2,
+        "speed": 2.4,
+        "cost": 2,
+        "weapon": "claw",
+        "behavior": "watch"
+      }
+    },
+    "weapons": {
+      "claw": {
+        "range": 0.9,
+        "arc": 100,
+        "damage": 1,
+        "windup": 12,
+        "recovery": 18,
+        "cooldown": 45
+      },
+      "axe": {
+        "range": 1.4,
+        "arc": 120,
+        "damage": 2,
+        "windup": 24,
+        "recovery": 30,
+        "cooldown": 60
+      }
+    },
+    "behaviors": {
+      "watch": {
+        "perception": 5,
+        "memory": 120
+      }
+    },
+    "encounters": {
+      "mixed": {
+        "budget": 7,
+        "slots": [
+          "guard",
+          "heavy",
+          "swift"
+        ]
+      },
+      "guards": {
+        "budget": 3,
+        "slots": [
+          "guard",
+          "guard",
+          "guard"
+        ]
+      }
+    }
+  }
+}

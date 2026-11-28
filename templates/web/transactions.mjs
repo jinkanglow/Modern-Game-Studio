@@ -1,0 +1,8 @@
+import {damageTransaction} from './gameplay.mjs';
+// Opt-in authoritative player attack ledger. Plain serializable state for replay.
+import {visible} from './systems.mjs';
+export function beginAttack(s){if(s.attack?.status==='pending')throw Error('attack already pending');s.attack={id:(s.attack?.id??0)+1,start:s.tick,status:'pending',origin:{x:s.p.x,y:s.p.y},facing:{...(s.p.facing??{x:1,y:0})},hits:[]};return s.attack}
+// Exact circle/sector intersection (closed boundary), with center-line LOS policy.
+export function sectorCircle(origin,facing,range,arc,target,radius){const x=target.x-origin.x,y=target.y-origin.y,d=Math.hypot(x,y);if(d>range+radius)return false;if(d<=radius||arc===360)return true;const a=Math.atan2(y,x),f=Math.atan2(facing.y,facing.x),delta=Math.abs(Math.atan2(Math.sin(a-f),Math.cos(a-f))),half=arc*Math.PI/360;if(delta<=half)return true;const gap=delta-half,projection=Math.max(0,Math.min(range,d*Math.cos(gap)));return Math.hypot(d*Math.cos(gap)-projection,d*Math.sin(gap))<=radius+1e-12}
+export function applyHit(s,e){const a=s.attack;if(!a||a.status!=='pending'||s.p.phase!=='active'||s.p.hp<=0||s.status!=='playing'||!s.enemies.includes(e)||e.hp<=0||a.hits.some(h=>h.target===e.id))return null;if(!sectorCircle(s.p,a.facing,1.25,s.c.arc??360,e,s.c.radius)||!visible(s.map,s.p,e))return null;const tx={...damageTransaction(e,s.c.damage??1,`${a.id}:${e.id}`,s.tick,e.id),distance:Math.hypot(e.x-s.p.x,e.y-s.p.y)};a.hits.push(tx);return tx}
+export function finishAttack(s,cancel=false){const a=s.attack;if(!a||a.status!=='pending')return null;a.status=cancel?'cancelled':a.hits.length?'hit':'miss';a.end=s.tick;return a}

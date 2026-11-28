@@ -1,0 +1,331 @@
+[
+  {
+    "id": "K150-gameplay-v2",
+    "skill": "gameplay",
+    "principle": "Measure input response separately from presentation",
+    "source": "Game Feel",
+    "locator": "Input Metrics; Response Metrics",
+    "applicability": [
+      "combat",
+      "movement",
+      "gameplay",
+      "战斗",
+      "移动"
+    ],
+    "method": "Run registered required checks before selecting implementation",
+    "tools": [
+      "check:gameplay"
+    ],
+    "counterexample": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "BLOCK",
+    "provenance": "inherited; not reverified"
+  },
+  {
+    "id": "K150-procedural-v2",
+    "skill": "procedural",
+    "principle": "Validate reachable objectives across seeds",
+    "source": "Existing PCG-001",
+    "locator": "prior repository rule; not re-extracted",
+    "applicability": [
+      "map",
+      "dungeon",
+      "level",
+      "procedural",
+      "地图",
+      "关卡"
+    ],
+    "method": "Run registered required checks before selecting implementation",
+    "tools": [
+      "check:procedural"
+    ],
+    "counterexample": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "BLOCK",
+    "provenance": "inherited; not reverified"
+  },
+  {
+    "id": "K150-qa-v2",
+    "skill": "qa",
+    "principle": "Iterate prototypes using observed playtest outcomes",
+    "source": "Game Design Workshop",
+    "locator": "Playtesting and Iterative Design",
+    "applicability": [
+      "test",
+      "quality",
+      "regression",
+      "测试",
+      "质量"
+    ],
+    "method": "Run registered required checks before selecting implementation",
+    "tools": [
+      "check:qa"
+    ],
+    "counterexample": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "BLOCK",
+    "provenance": "inherited; not reverified"
+  },
+  {
+    "id": "K150-game-balance-v2",
+    "skill": "game-balance",
+    "principle": "Investigate effective counters to strong strategies",
+    "source": "Game Balance",
+    "locator": "Beyond Balance, p. 417, Counters All the Way Down",
+    "applicability": [
+      "balance",
+      "difficulty",
+      "tuning",
+      "平衡",
+      "难度"
+    ],
+    "method": "Compare paired PvE outcomes; investigate counters separately",
+    "tools": [
+      "balance"
+    ],
+    "counterexample": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "BLOCK",
+    "provenance": "body inspected; paired comparison is project extension"
+  },
+  {
+    "id": "K150-game-ai-v2",
+    "skill": "game-ai",
+    "principle": "Heuristic search trades accuracy for speed",
+    "source": "Artificial Intelligence for Games",
+    "locator": "2.2.2 Heuristics, pp. 25–26",
+    "applicability": [
+      "ai",
+      "npc",
+      "enemy",
+      "behavior",
+      "人工智能",
+      "敌人"
+    ],
+    "method": "Distinguish bounded search UNKNOWN from proven impossibility",
+    "tools": [
+      "plan"
+    ],
+    "counterexample": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "BLOCK",
+    "provenance": "body inspected; budget assertions are project extension"
+  },
+  {
+    "id": "K150-game-design-v2",
+    "skill": "game-design",
+    "principle": "Test prototypes before expanding mechanics",
+    "source": "Game Design Workshop",
+    "locator": "Types of Digital Prototypes",
+    "applicability": [
+      "design",
+      "mechanics",
+      "prototype",
+      "设计",
+      "机制"
+    ],
+    "method": "Run registered required checks before selecting implementation",
+    "tools": [
+      "check:game-design"
+    ],
+    "counterexample": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "BLOCK",
+    "provenance": "inherited; not reverified"
+  },
+  {
+    "id": "K150-economy-campaign-v2",
+    "skill": "economy-campaign",
+    "principle": "Measure progression separately from initial conditions",
+    "source": "Game Balance",
+    "locator": "Balanced Progression",
+    "applicability": [
+      "economy",
+      "reward",
+      "campaign",
+      "经济",
+      "奖励",
+      "战役"
+    ],
+    "method": "Run registered required checks before selecting implementation",
+    "tools": [
+      "check:economy-campaign"
+    ],
+    "counterexample": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "BLOCK",
+    "provenance": "inherited; not reverified"
+  },
+  {
+    "id": "K150-presentation-assets-v2",
+    "skill": "presentation-assets",
+    "principle": "Measure polish independently of input response",
+    "source": "Game Feel",
+    "locator": "input, response, context, polish",
+    "applicability": [
+      "animation",
+      "audio",
+      "art",
+      "assets",
+      "ui",
+      "动画",
+      "音频",
+      "美术",
+      "界面"
+    ],
+    "method": "Run registered required checks before selecting implementation",
+    "tools": [
+      "check:presentation-assets"
+    ],
+    "counterexample": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "BLOCK",
+    "provenance": "inherited; not reverified"
+  },
+  {
+    "id": "K150-runtime-performance-v2",
+    "skill": "runtime-performance",
+    "principle": "Measure frame and response time before optimization",
+    "source": "Game Feel",
+    "locator": "response time discussion",
+    "applicability": [
+      "performance",
+      "latency",
+      "memory",
+      "benchmark",
+      "性能",
+      "延迟",
+      "内存"
+    ],
+    "method": "Run registered required checks before selecting implementation",
+    "tools": [
+      "check:runtime-performance"
+    ],
+    "counterexample": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "BLOCK",
+    "provenance": "inherited; not reverified"
+  },
+  {
+    "id": "K150-storage-authority-v2",
+    "skill": "storage-authority",
+    "principle": "Separate state changes from presentation and verify recovery",
+    "source": "Game Programming Patterns",
+    "locator": "Command; State; project-specific recovery extension",
+    "applicability": [
+      "wal",
+      "storage",
+      "archive",
+      "recovery",
+      "authority",
+      "存储",
+      "恢复",
+      "归档"
+    ],
+    "method": "Run registered required checks before selecting implementation",
+    "tools": [
+      "check:storage-authority"
+    ],
+    "counterexample": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "BLOCK",
+    "provenance": "inherited; not reverified"
+  },
+  {
+    "id": "K150-input-replay-v2",
+    "skill": "input-replay",
+    "principle": "Represent input actions as commands independent of physical input mapping; replay verification is a project-specific extension.",
+    "source": "Game Programming Patterns",
+    "locator": "Command / Configuring Input (PDF pages 20–45 inspected)",
+    "applicability": [
+      "input",
+      "replay",
+      "deterministic",
+      "输入",
+      "回放"
+    ],
+    "method": "Run registered required checks before selecting implementation",
+    "tools": [
+      "check:input-replay"
+    ],
+    "counterexample": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "BLOCK",
+    "provenance": "inherited; not reverified"
+  },
+  {
+    "id": "K150-release-engineering-v2",
+    "skill": "release-engineering",
+    "principle": "Require actual build verification before release",
+    "source": "project engineering policy",
+    "locator": "not book-derived",
+    "applicability": [
+      "release",
+      "build",
+      "attestation",
+      "发布",
+      "构建"
+    ],
+    "method": "Run registered required checks before selecting implementation",
+    "tools": [
+      "check:release-engineering"
+    ],
+    "counterexample": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "BLOCK",
+    "provenance": "inherited; not reverified"
+  },
+  {
+    "id": "K150-architecture-v2",
+    "skill": "architecture",
+    "principle": "Choose components and queues only where decoupling is needed",
+    "source": "Game Programming Patterns",
+    "locator": "Component; Event Queue",
+    "applicability": [
+      "architecture",
+      "refactor",
+      "mutation",
+      "state",
+      "架构",
+      "重构",
+      "状态"
+    ],
+    "method": "Run registered required checks before selecting implementation",
+    "tools": [
+      "check:architecture"
+    ],
+    "counterexample": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "BLOCK",
+    "provenance": "inherited; not reverified"
+  },
+  {
+    "id": "K150-operations-v2",
+    "skill": "operations",
+    "principle": "Separate update sequencing from asynchronous work",
+    "source": "Game Programming Patterns",
+    "locator": "Game Loop; Event Queue",
+    "applicability": [
+      "worker",
+      "scheduler",
+      "maintenance",
+      "fault",
+      "调度",
+      "维护",
+      "故障"
+    ],
+    "method": "Run registered required checks before selecting implementation",
+    "tools": [
+      "check:operations"
+    ],
+    "counterexample": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "BLOCK",
+    "provenance": "inherited; not reverified"
+  },
+  {
+    "id": "K150-engineering-toolbox-v2",
+    "skill": "engineering-toolbox",
+    "principle": "Measure before selecting optimization patterns",
+    "source": "Game Programming Patterns",
+    "locator": "Architecture, Performance, and Games",
+    "applicability": [
+      "tool",
+      "benchmark",
+      "experiment",
+      "工具",
+      "实验"
+    ],
+    "method": "Run registered required checks before selecting implementation",
+    "tools": [],
+    "counterexample": "Tool execution is not proof of player experience or production readiness.",
+    "failure": "BLOCK",
+    "provenance": "inherited; not reverified"
+  }
+]

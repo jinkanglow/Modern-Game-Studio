@@ -1,0 +1,1 @@
+{"version":1,"economy":{"maxGap":2,"minimum":{"100":12,"200":20,"500":40},"failure":"RECALIBRATE","action":"bounded integer coefficient search"}}

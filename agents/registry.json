@@ -1,0 +1,431 @@
+[
+  {
+    "id": "gameplay",
+    "keywords": [
+      "combat",
+      "movement",
+      "gameplay",
+      "\u6218\u6597",
+      "\u79fb\u52a8"
+    ],
+    "skill": "skills/gameplay/SKILL.md",
+    "tools": [
+      "check:gameplay",
+      "autoplay",
+      "tactical",
+      "encounter",
+      "arena",
+      "combat:divergence",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "required": [
+      "check:gameplay"
+    ],
+    "scope": "local evidence only"
+  },
+  {
+    "id": "procedural",
+    "keywords": [
+      "map",
+      "dungeon",
+      "level",
+      "procedural",
+      "\u5730\u56fe",
+      "\u5173\u5361"
+    ],
+    "skill": "skills/procedural/SKILL.md",
+    "tools": [
+      "check:procedural",
+      "design",
+      "validation",
+      "cross",
+      "solver:certification",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "required": [
+      "check:procedural"
+    ],
+    "scope": "local evidence only"
+  },
+  {
+    "id": "qa",
+    "keywords": [
+      "test",
+      "quality",
+      "regression",
+      "\u6d4b\u8bd5",
+      "\u8d28\u91cf"
+    ],
+    "skill": "skills/qa/SKILL.md",
+    "tools": [
+      "check:qa",
+      "test:isolated",
+      "quality",
+      "verify",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "required": [
+      "check:qa"
+    ],
+    "scope": "local evidence only"
+  },
+  {
+    "id": "game-balance",
+    "keywords": [
+      "balance",
+      "difficulty",
+      "tuning",
+      "\u5e73\u8861",
+      "\u96be\u5ea6"
+    ],
+    "skill": "skills/game-balance/SKILL.md",
+    "tools": [
+      "check:game-balance",
+      "balance",
+      "adaptive",
+      "pressure",
+      "defense",
+      "combat:divergence",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "required": [
+      "check:game-balance"
+    ],
+    "scope": "local evidence only"
+  },
+  {
+    "id": "game-ai",
+    "keywords": [
+      "ai",
+      "npc",
+      "enemy",
+      "behavior",
+      "\u4eba\u5de5\u667a\u80fd",
+      "\u654c\u4eba"
+    ],
+    "skill": "skills/game-ai/SKILL.md",
+    "tools": [
+      "check:game-ai",
+      "plan",
+      "strategy",
+      "tactical",
+      "solver:certification",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "required": [
+      "check:game-ai"
+    ],
+    "scope": "local evidence only"
+  },
+  {
+    "id": "game-design",
+    "keywords": [
+      "design",
+      "mechanics",
+      "prototype",
+      "\u8bbe\u8ba1",
+      "\u673a\u5236"
+    ],
+    "skill": "skills/game-design/SKILL.md",
+    "tools": [
+      "check:game-design",
+      "design",
+      "feedback",
+      "pipeline",
+      "experiment",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "required": [
+      "check:game-design"
+    ],
+    "scope": "local evidence only"
+  },
+  {
+    "id": "economy-campaign",
+    "keywords": [
+      "economy",
+      "reward",
+      "campaign",
+      "\u7ecf\u6d4e",
+      "\u5956\u52b1",
+      "\u6218\u5f79"
+    ],
+    "skill": "skills/economy-campaign/SKILL.md",
+    "tools": [
+      "check:economy-campaign",
+      "economy",
+      "rewards",
+      "campaign",
+      "longitudinal",
+      "economy:adaptive",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "required": [
+      "check:economy-campaign"
+    ],
+    "scope": "local evidence only"
+  },
+  {
+    "id": "presentation-assets",
+    "keywords": [
+      "animation",
+      "audio",
+      "art",
+      "assets",
+      "ui",
+      "\u52a8\u753b",
+      "\u97f3\u9891",
+      "\u7f8e\u672f",
+      "\u754c\u9762"
+    ],
+    "skill": "skills/presentation-assets/SKILL.md",
+    "tools": [
+      "check:presentation-assets",
+      "build",
+      "verify:build",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "required": [
+      "check:presentation-assets"
+    ],
+    "scope": "local evidence only"
+  },
+  {
+    "id": "runtime-performance",
+    "keywords": [
+      "performance",
+      "latency",
+      "memory",
+      "benchmark",
+      "\u6027\u80fd",
+      "\u5ef6\u8fdf",
+      "\u5185\u5b58"
+    ],
+    "skill": "skills/runtime-performance/SKILL.md",
+    "tools": [
+      "check:runtime-performance",
+      "performance",
+      "memory",
+      "runtime:hotpath",
+      "runtime:stability",
+      "runtime:wall",
+      "runtime:allocation",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "required": [
+      "check:runtime-performance"
+    ],
+    "scope": "local evidence only"
+  },
+  {
+    "id": "storage-authority",
+    "keywords": [
+      "wal",
+      "storage",
+      "archive",
+      "recovery",
+      "authority",
+      "\u5b58\u50a8",
+      "\u6062\u590d",
+      "\u5f52\u6863"
+    ],
+    "skill": "skills/storage-authority/SKILL.md",
+    "tools": [
+      "check:storage-authority",
+      "runtime:wal",
+      "runtime:wal-lifecycle",
+      "runtime:authority",
+      "runtime:archive-stream",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "required": [
+      "check:storage-authority"
+    ],
+    "scope": "local evidence only"
+  },
+  {
+    "id": "input-replay",
+    "keywords": [
+      "input",
+      "replay",
+      "deterministic",
+      "\u8f93\u5165",
+      "\u56de\u653e"
+    ],
+    "skill": "skills/input-replay/SKILL.md",
+    "tools": [
+      "check:input-replay",
+      "runtime:input",
+      "runtime:unified-input",
+      "runtime:async-intents",
+      "runtime:input-paced",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "required": [
+      "check:input-replay"
+    ],
+    "scope": "local evidence only"
+  },
+  {
+    "id": "release-engineering",
+    "keywords": [
+      "release",
+      "build",
+      "attestation",
+      "\u53d1\u5e03",
+      "\u6784\u5efa"
+    ],
+    "skill": "skills/release-engineering/SKILL.md",
+    "tools": [
+      "check:release-engineering",
+      "verify:build",
+      "release:production",
+      "verify:attestation",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "required": [
+      "check:release-engineering"
+    ],
+    "scope": "local evidence only"
+  },
+  {
+    "id": "architecture",
+    "keywords": [
+      "architecture",
+      "refactor",
+      "mutation",
+      "state",
+      "\u67b6\u6784",
+      "\u91cd\u6784",
+      "\u72b6\u6001"
+    ],
+    "skill": "skills/architecture/SKILL.md",
+    "tools": [
+      "check:architecture",
+      "mutation",
+      "stateful",
+      "mutation:combat",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "required": [
+      "check:architecture"
+    ],
+    "scope": "local evidence only"
+  },
+  {
+    "id": "operations",
+    "keywords": [
+      "worker",
+      "scheduler",
+      "maintenance",
+      "fault",
+      "\u8c03\u5ea6",
+      "\u7ef4\u62a4",
+      "\u6545\u969c"
+    ],
+    "skill": "skills/operations/SKILL.md",
+    "tools": [
+      "check:operations",
+      "runtime:stabilization",
+      "runtime:debt",
+      "runtime:overload",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "required": [
+      "check:operations"
+    ],
+    "scope": "local evidence only"
+  },
+  {
+    "id": "engineering-toolbox",
+    "keywords": [
+      "tool",
+      "benchmark",
+      "experiment",
+      "\u5de5\u5177",
+      "\u5b9e\u9a8c"
+    ],
+    "skill": "skills/engineering-toolbox/SKILL.md",
+    "tools": [
+      "acceleration",
+      "data-benchmark",
+      "end-to-end",
+      "lifecycle:demo",
+      "play",
+      "release",
+      "robustness",
+      "roster",
+      "runner",
+      "runtime:adaptive",
+      "runtime:admit",
+      "runtime:commitment-paired",
+      "runtime:controlled",
+      "runtime:host",
+      "runtime:input-durable",
+      "runtime:input-million",
+      "runtime:input-mixed",
+      "runtime:input-pipeline",
+      "runtime:input-scale",
+      "runtime:qualification",
+      "runtime:repeated",
+      "runtime:stress",
+      "runtime:tournament",
+      "runtime:wal-million",
+      "runtime:wal-paired",
+      "sandbox",
+      "storage:group",
+      "test",
+      "check:toolbox-v162",
+      "game:vertical-slice",
+      "game:design-intelligence",
+      "game:strategy",
+      "skill:evolution"
+    ],
+    "required": [
+      "check:toolbox-v162"
+    ],
+    "scope": "local evidence only"
+  }
+]

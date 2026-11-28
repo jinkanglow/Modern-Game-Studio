@@ -1,0 +1,880 @@
+{
+  "test": {
+    "argv": [
+      "--test",
+      "tests/*.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "play": {
+    "argv": [
+      "src/cli.mjs",
+      "play"
+    ],
+    "timeoutMs": 180000,
+    "mode": "manual",
+    "kind": "command"
+  },
+  "quality": {
+    "argv": [
+      "src/assure.mjs"
+    ],
+    "timeoutMs": 900000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "verify": {
+    "argv": [
+      "src/verify.mjs"
+    ],
+    "timeoutMs": 900000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "autoplay": {
+    "argv": [
+      "src/autoplay.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "balance": {
+    "argv": [
+      "src/balance.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "experiment": {
+    "argv": [
+      "src/experiment.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "tactical": {
+    "argv": [
+      "src/tactical.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "encounter": {
+    "argv": [
+      "src/encounter.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "roster": {
+    "argv": [
+      "src/roster.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "arena": {
+    "argv": [
+      "src/arena.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "plan": {
+    "argv": [
+      "src/planner.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "robustness": {
+    "argv": [
+      "src/robustness.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "adaptive": {
+    "argv": [
+      "src/adaptive.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "validation": {
+    "argv": [
+      "src/validation.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "cross": {
+    "argv": [
+      "src/cross.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "design": {
+    "argv": [
+      "src/design.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "feedback": {
+    "argv": [
+      "src/feedback.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "pipeline": {
+    "argv": [
+      "src/pipeline.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "build": {
+    "argv": [
+      "src/assets.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "verify:build": {
+    "argv": [
+      "src/build-verify.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "performance": {
+    "argv": [
+      "src/performance.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "acceleration": {
+    "argv": [
+      "src/acceleration.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "data-benchmark": {
+    "argv": [
+      "src/data-benchmark.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "end-to-end": {
+    "argv": [
+      "src/end-to-end.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "memory": {
+    "argv": [
+      "src/memory.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "release": {
+    "argv": [
+      "src/release.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "verify:attestation": {
+    "argv": [
+      "src/trust.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "lifecycle:demo": {
+    "argv": [
+      "src/lifecycle-demo.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runner": {
+    "argv": [
+      "src/runner.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "manual",
+    "kind": "command"
+  },
+  "sandbox": {
+    "argv": [
+      "src/sandbox.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "manual",
+    "kind": "command"
+  },
+  "mutation": {
+    "argv": [
+      "src/mutation.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "stateful": {
+    "argv": [
+      "src/stateful.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "economy": {
+    "argv": [
+      "--test",
+      "tests/economy.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "rewards": {
+    "argv": [
+      "--test",
+      "tests/rewards.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "campaign": {
+    "argv": [
+      "--test",
+      "tests/campaign.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "longitudinal": {
+    "argv": [
+      "src/longitudinal.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "strategy": {
+    "argv": [
+      "src/strategy.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "pressure": {
+    "argv": [
+      "src/pressure.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "defense": {
+    "argv": [
+      "src/defense.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "mutation:combat": {
+    "argv": [
+      "src/combat-mutation.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:stress": {
+    "argv": [
+      "src/runtime-stress.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:wall": {
+    "argv": [
+      "src/wall-clock.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:admit": {
+    "argv": [
+      "src/runtime-benchmark-v95.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:hotpath": {
+    "argv": [
+      "src/hotpath-benchmark.mjs",
+      "evidence/hotpath-local.json"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:stability": {
+    "argv": [
+      "src/stability-benchmark.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:allocation": {
+    "argv": [
+      "src/v8-allocation.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:controlled": {
+    "argv": [
+      "src/controlled-read.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "storage:group": {
+    "argv": [
+      "src/group-benchmark.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:adaptive": {
+    "argv": [
+      "src/adaptive-benchmark.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:tournament": {
+    "argv": [
+      "src/policy-tournament.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:repeated": {
+    "argv": [
+      "src/repeated-tournament.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:qualification": {
+    "argv": [
+      "src/qualification-run.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:host": {
+    "argv": [
+      "src/host-benchmark.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:debt": {
+    "argv": [
+      "src/debt-benchmark.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:overload": {
+    "argv": [
+      "src/overload-benchmark.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:input": {
+    "argv": [
+      "--test",
+      "tests/durable-input.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "runtime:unified-input": {
+    "argv": [
+      "--test",
+      "tests/unified-input.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "runtime:input-scale": {
+    "argv": [
+      "src/input-scale-benchmark.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:input-million": {
+    "argv": [
+      "src/input-million-benchmark.mjs"
+    ],
+    "timeoutMs": 900000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:input-mixed": {
+    "argv": [
+      "src/input-mixed-benchmark.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:input-pipeline": {
+    "argv": [
+      "src/input-pipeline-benchmark.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:input-paced": {
+    "argv": [
+      "src/input-paced-benchmark.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:input-durable": {
+    "argv": [
+      "src/input-durable-benchmark.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:async-intents": {
+    "argv": [
+      "--test",
+      "tests/async-intent-runtime.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "runtime:wal": {
+    "argv": [
+      "--test",
+      "tests/wal-runtime.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "runtime:wal-paired": {
+    "argv": [
+      "src/wal-paired-benchmark.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:wal-million": {
+    "argv": [
+      "src/wal-million-benchmark.mjs"
+    ],
+    "timeoutMs": 900000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:commitment-paired": {
+    "argv": [
+      "src/commitment-paired-benchmark.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:wal-lifecycle": {
+    "argv": [
+      "--test",
+      "tests/wal-lifecycle.test.mjs",
+      "tests/wal-runtime.test.mjs",
+      "tests/wal-mixed.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "runtime:authority": {
+    "argv": [
+      "--test",
+      "tests/runtime-authority.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "runtime:archive-stream": {
+    "argv": [
+      "--test",
+      "tests/archive-stream.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "release:production": {
+    "argv": [
+      "src/release-v164.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "test:isolated": {
+    "argv": [
+      "src/regression-isolated.mjs"
+    ],
+    "timeoutMs": 900000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "runtime:stabilization": {
+    "argv": [
+      "--test",
+      "tests/stabilization-v122.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "check:gameplay": {
+    "argv": [
+      "--test",
+      "tests/gameplay.test.mjs",
+      "tests/game-loop.test.mjs",
+      "tests/combat.test.mjs",
+      "tests/action-physics.test.mjs",
+      "tests/spatial.test.mjs",
+      "tests/enemy.test.mjs",
+      "tests/equipment.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "check:procedural": {
+    "argv": [
+      "--test",
+      "tests/core.test.mjs",
+      "tests/oracle.test.mjs",
+      "tests/validation.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "check:qa": {
+    "argv": [
+      "--test",
+      "tests/assurance.test.mjs",
+      "tests/integration.test.mjs",
+      "tests/reliability.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "check:game-balance": {
+    "argv": [
+      "--test",
+      "tests/adaptive.test.mjs",
+      "tests/predictive.test.mjs",
+      "tests/pressure.test.mjs",
+      "tests/defense.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "check:game-ai": {
+    "argv": [
+      "--test",
+      "tests/autonomous.test.mjs",
+      "tests/planner.test.mjs",
+      "tests/enemy.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "check:game-design": {
+    "argv": [
+      "--test",
+      "tests/design.test.mjs",
+      "tests/feedback.test.mjs",
+      "tests/pipeline.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "check:economy-campaign": {
+    "argv": [
+      "--test",
+      "tests/economy.test.mjs",
+      "tests/rewards.test.mjs",
+      "tests/campaign.test.mjs",
+      "tests/campaign-v2.test.mjs",
+      "tests/longitudinal.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "check:presentation-assets": {
+    "argv": [
+      "--test",
+      "tests/presentation.test.mjs",
+      "tests/assets.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "check:runtime-performance": {
+    "argv": [
+      "--test",
+      "tests/performance.test.mjs",
+      "tests/memory.test.mjs",
+      "tests/hotpath.test.mjs",
+      "tests/runtime-stability.test.mjs",
+      "tests/runtime-admission.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "check:storage-authority": {
+    "argv": [
+      "--test",
+      "tests/wal-runtime.test.mjs",
+      "tests/wal-checkpoint.test.mjs",
+      "tests/wal-lifecycle.test.mjs",
+      "tests/authority-v147.test.mjs",
+      "tests/authority-v146.test.mjs",
+      "tests/crash-v143.test.mjs",
+      "tests/production-v144.test.mjs",
+      "tests/reclaim-v139.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "check:input-replay": {
+    "argv": [
+      "--test",
+      "tests/durable-input.test.mjs",
+      "tests/unified-input.test.mjs",
+      "tests/input-timeline.test.mjs",
+      "tests/input-pipeline.test.mjs",
+      "tests/async-intent-runtime.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "check:release-engineering": {
+    "argv": [
+      "--test",
+      "tests/release.test.mjs",
+      "tests/trust.test.mjs",
+      "tests/lifecycle.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "check:architecture": {
+    "argv": [
+      "--test",
+      "tests/kernel.test.mjs",
+      "tests/mutation.test.mjs",
+      "tests/stateful.test.mjs",
+      "tests/incremental-state.test.mjs",
+      "tests/transactions.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "check:operations": {
+    "argv": [
+      "--test",
+      "tests/worker-crash-v2.test.mjs",
+      "tests/business-retry-v132.test.mjs",
+      "tests/authority-v147.test.mjs",
+      "tests/managed-mixed-v130.test.mjs"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "test"
+  },
+  "skill:stability": {
+    "argv": [
+      "src/stability-v158.mjs",
+      "stress",
+      "100"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "skill:control": {
+    "argv": [
+      "src/control-v159.mjs",
+      "economy",
+      "100"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "check:toolbox-v162": {
+    "argv": [
+      "--test",
+      "tests/toolbox-v162.test.mjs"
+    ],
+    "kind": "test",
+    "mode": "explicit",
+    "timeoutMs": 60000
+  },
+  "combat:divergence": {
+    "argv": [
+      "src/intelligence-v160.mjs",
+      "combat",
+      "42"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "solver:certification": {
+    "argv": [
+      "src/intelligence-v160.mjs",
+      "solver",
+      "42"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "economy:adaptive": {
+    "argv": [
+      "src/adaptive-v162.mjs",
+      "economy"
+    ],
+    "timeoutMs": 180000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "game:vertical-slice": {
+    "argv": [
+      "src/vertical-slice.mjs"
+    ],
+    "timeoutMs": 30000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "game:design-intelligence": {
+    "argv": [
+      "src/design-v167.mjs"
+    ],
+    "timeoutMs": 120000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "game:strategy": {
+    "argv": [
+      "src/strategy-v168.mjs"
+    ],
+    "timeoutMs": 120000,
+    "mode": "explicit",
+    "kind": "command"
+  },
+  "skill:evolution": {
+    "argv": [
+      "src/skill-evolution.mjs"
+    ],
+    "timeoutMs": 120000,
+    "mode": "explicit",
+    "kind": "command"
+  }
+}
