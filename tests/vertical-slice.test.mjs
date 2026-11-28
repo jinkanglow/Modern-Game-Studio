@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {qualifySlice,isolate} from '../src/vertical-slice.mjs';
+test('two real campaign stages, forge, replay and conservation',()=>{const r=qualifySlice();assert.equal(r.rows.length,2);assert.equal(r.status,'PASS');});
+test('same symptom needs distinct transaction evidence',()=>{assert.deepEqual(isolate([{kind:'reward',id:'a',delta:5},{kind:'reward',id:'a',delta:5}]).causes,['duplicate-reward']);assert.deepEqual(isolate([{kind:'transfer',debit:5,credit:10}]).causes,['unbalanced-transfer']);assert.equal(isolate([]).status,'INVESTIGATE');});

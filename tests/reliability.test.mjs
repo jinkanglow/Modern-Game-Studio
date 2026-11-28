@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {createRun,tick,replay,config} from '../templates/web/runtime.mjs';
+import {sweptMove,astar,visible,InputLifecycle,Profiler} from '../templates/web/systems.mjs';
+import {pack,restore} from '../templates/web/persistence.mjs';
+import {generate} from '../templates/web/game.mjs';
+const map={w:5,h:3,cells:[0,0,0,0,0,0,1,1,0,0,0,0,0,0,0]};
+test('COL-001 high speed wall sweep',()=>{const p={x:1.5,y:1.5,hp:5};sweptMove({p,enemies:[],map,c:config},p,20,0);assert.ok(p.x>2.7&&p.x<2.78)});
+test('COL-002 entity sweep',()=>{const p={x:1.5,y:1.5,hp:5},e={x:2.5,y:1.5,hp:2};sweptMove({p,enemies:[e],map,c:config},p,10,0);assert.ok(p.x<2.06&&p.x>2)});
+test('INP-001 independent sources and pause',()=>{const i=new InputLifecycle();i.set('key','a','left',true);i.set('pointer',1,'left',true);i.set('key','a','left',false);assert.equal(i.sample().left,true);i.pause(true);assert.deepEqual(i.sample(),{});i.pause(false);assert.equal(i.sample().left,undefined)});
+test('FEEL-001 hitstop preserves attack edge',()=>{const s=createRun();s.hitstop=3;tick(s,{attack:true});assert.equal(s.p.buffer,config.buffer);tick(s);tick(s);tick(s);assert.equal(s.p.phase,'windup');assert.equal(s.gameplayTick,1)});
+test('RUN-001 invalid terminal rejected',()=>{const s=createRun();s.status='won';assert.throws(()=>tick(s),/invariant/)});
+test('RPL-001 roundtrip and tamper rejection',async()=>{const inputs=Array.from({length:120},()=>({right:true}));const s=replay(42,inputs);const r=await pack(s,inputs);assert.deepEqual((await restore(JSON.parse(JSON.stringify(r)))).state,s);r.payload.seed=43;await assert.rejects(restore(r))});
+test('NAV-001 A star matches BFS distance on 100 maps',()=>{for(let seed=0;seed<100;seed++){const m=generate(seed),q=[m.start],d=new Map([[m.start,0]]);for(let i=0;i<q.length;i++){const k=q[i];for(const [x,y] of [[k%m.w+1,Math.floor(k/m.w)],[k%m.w-1,Math.floor(k/m.w)],[k%m.w,Math.floor(k/m.w)+1],[k%m.w,Math.floor(k/m.w)-1]]){const n=y*m.w+x;if(x>=0&&x<m.w&&y>=0&&y<m.h&&m.cells[n]&&!d.has(n)){q.push(n);d.set(n,d.get(k)+1)}}}const p=astar(m,m.start,m.exit);assert.equal(p.length-1,d.get(m.exit));for(let i=1;i<p.length;i++)assert.equal(Math.abs(p[i]%m.w-p[i-1]%m.w)+Math.abs(Math.floor(p[i]/m.w)-Math.floor(p[i-1]/m.w)),1)}});
+test('AI-001 wall blocks sight',()=>assert.equal(visible(map,{x:1.5,y:1.5},{x:4.5,y:1.5}),false));
+test('PERF-001 rolling percentile arithmetic',()=>{const p=new Profiler();for(let i=1;i<=100;i++)p.add(i,i/2);assert.equal(p.summary().frameP95,95)});

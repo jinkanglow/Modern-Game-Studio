@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {Campaign} from '../templates/web/campaign.mjs';import {run,dominates,progression} from '../src/strategy-v168.mjs';import {evaluate} from '../src/skill-evolution.mjs';
+test('timed counterplay produces actual parries but can stall progression',()=>{const a=run(new Campaign(42,'burst',true,true,true),'timed');assert.equal(a.status,'won');assert.ok(a.parries>0);const b=run(new Campaign(42,'attrition',true,true,true),'timed');assert.equal(b.status,'timeout');assert.ok(b.parries>0);});
+test('paired progression and strict Pareto comparison',()=>{const a=progression(42,'burst','offense'),b=progression(42,'burst','defense');assert.equal(a.wins,3);assert.equal(b.wins,3);assert.ok(dominates(a,b));assert.ok(!dominates(a,a));});
+test('held-out policy regression prevents promotion',()=>{const r=evaluate([3011]);assert.equal(r.status,'REJECTED');assert.equal(r.promotion,'NONE');});

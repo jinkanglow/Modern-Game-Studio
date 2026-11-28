@@ -1,0 +1,7 @@
+import {Campaign} from '../templates/web/campaign.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {createRun,tick,replay,config} from '../templates/web/runtime.mjs';import {auditActions} from '../src/action-audit.mjs';
+const c={...config,authoritative:true,enemyIntelligence:true,defense:true,counterplay:true,dodgePhysics:true,actionLedger:true,mode:'survive',duration:120};
+test('LED-001 action identity stamina reconciliation and terminal replay',()=>{let starts=0;for(let seed=0;seed<30;seed++){const s=createRun(seed,c),inputs=[];for(let i=0;i<140;i++){const input={right:i%40<20,left:i%40>=20,dodge:i%19===0,parry:i%23===0,guard:i%7===0};inputs.push(input);tick(s,input);auditActions(s);}assert.equal(s.status,'won');assert.equal(s.actionLedger.pending,null);assert.deepEqual(replay(seed,inputs,c),s);starts+=auditActions(s).starts;}assert.ok(starts>30);});
+test('LED-002 rejects tampered action and stamina records',()=>{const s=createRun(42,c);tick(s,{dodge:true});for(const mutate of [x=>x.actionLedger.entries[0].id=99,x=>x.actionLedger.entries[1].delta=0,x=>x.p.stamina=100]){const copy=structuredClone(s);mutate(copy);assert.throws(()=>auditActions(copy));}assert.throws(()=>createRun(42,{...config,actionLedger:true}));});
+
+test('LED-003 campaign ledger save restore',()=>{const g=new Campaign(42,'burst',true,true,true,true);for(let i=0;i<40;i++)g.dispatch({kind:'tick',input:{right:true,dodge:i%19===0}});auditActions(g.worldView());assert.deepEqual(Campaign.restore(g.snapshot()).snapshot(),g.snapshot());});

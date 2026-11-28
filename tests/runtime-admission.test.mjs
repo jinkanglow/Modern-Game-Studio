@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {admit} from '../src/runtime-admission.mjs';
+test('RTPERF-001 admission rejects missing and excessive evidence',()=>{const rows=Array.from({length:5},(_,round)=>['strict','pipeline'].map(mode=>({round,mode,scheduled:60,ticks:60,stalls:0,p95Ms:.5,elapsedMs:1000,reconciled:true}))).flat();assert.equal(admit(rows).status,'PASS');assert.equal(admit(rows.slice(1)).status,'BLOCKED');rows[1].p95Ms=2;assert.equal(admit(rows).status,'FAIL');rows[1].p95Ms=NaN;assert.equal(admit(rows).status,'BLOCKED');});

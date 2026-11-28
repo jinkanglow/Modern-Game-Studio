@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {catalog} from '../src/skill-engine.mjs';import {typed} from '../src/knowledge-v150.mjs';
+test('toolbox registry and executable test contract',()=>{const {roles,tools}=catalog();assert.equal(roles.length,15);assert.equal(new Set(roles.map(r=>r.id)).size,15);assert.ok(roles.every(r=>r.required.length>0));for(const r of roles)for(const t of r.required){assert.equal(typed(t).adapter,'tap');assert.equal(tools[t].mode,'explicit')}});

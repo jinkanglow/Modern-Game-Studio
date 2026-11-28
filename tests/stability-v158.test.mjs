@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {stress,cycles,intervention,transitions,workflow} from '../src/stability-v158.mjs';import {spawnSync} from 'node:child_process';import {rmSync} from 'node:fs';
+test('multi-player shock conservation',()=>{const r=stress(100);assert.equal(r.rows.length,100);assert.ok(r.rows.every(x=>x.minted-x.burned===x.balances.reduce((a,b)=>a+b,0)));});
+test('multi-resource gain and neutral cycle',()=>{assert.deepEqual(cycles().map(x=>x.status),['GAIN_WITNESS','NO_WITNESS_WITHIN_BOUND']);});
+test('paired combat intervention',()=>{assert.equal(intervention().rows.length,3);});
+test('runtime transition equivalence and budget',()=>{assert.equal(transitions(42,8).status,'SOLVABLE');assert.equal(transitions(42,8,1).status,'UNKNOWN');});
+test('crash resume with semantic verification',()=>{const id='test-'+process.pid;try{const p=spawnSync(process.execPath,['--input-type=module','-e',`import {workflow} from './src/stability-v158.mjs';workflow('${id}',{fault:'economy'})`]);assert.equal(p.signal,'SIGKILL');assert.deepEqual(workflow(id),{status:'MEASURED',computed:3,verified:1});}finally{rmSync('evidence/stability-v158/'+id,{recursive:true,force:true});}});

@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {candidate,witness,pareto} from '../templates/web/assurance.mjs';
+test('CROSS-001 both games replay successful witnesses',()=>{for(const [g,c] of [['arena',{seed:42,duration:60}],['dungeon',{seed:42}]]){const r=candidate(g,c);assert.equal(r.status,'SOLVABLE');assert.deepEqual(witness(g,c,r.actions).snapshot,r.snapshot)}});
+test('CROSS-002 failed policy is unknown and invalid actions rejected',()=>{assert.equal(candidate('dungeon',{seed:42},{limit:1}).status,'UNKNOWN');assert.throws(()=>witness('arena',{seed:42,duration:60},[2]));assert.throws(()=>witness('dungeon',{seed:42},[{attack:1}]))});
+test('OPT-001 Pareto dominance preserves tradeoffs and ties',()=>{const a={hp:3,ticks:10},b={hp:2,ticks:5},c={hp:1,ticks:12};assert.deepEqual(pareto([a,b,c,{...a}],[{key:'hp',direction:'max'},{key:'ticks',direction:'min'}]),[a,b,a]);assert.throws(()=>pareto([{}],[{key:'hp',direction:'max'}]))});

@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {admission} from '../src/archive-diagnostics.mjs';
+test('PERST-001 incomplete archive benchmark fails closed',()=>{const rows=[{mode:'full',end:10,written:10,ms:1},{mode:'incremental',end:10,written:10,ms:1}];assert.equal(admission(rows,10,10),'PASS');assert.equal(admission(rows.slice(1),10,10),'BLOCKED');assert.equal(admission(rows,20,10),'BLOCKED');assert.equal(admission([{...rows[0],ms:NaN},rows[1]],10,10),'BLOCKED');});

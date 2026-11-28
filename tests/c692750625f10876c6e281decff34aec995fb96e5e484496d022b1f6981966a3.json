@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "seed": 42,
+  "config": {
+    "version": 1,
+    "tickHz": 60,
+    "speed": 3,
+    "radius": 0.22,
+    "windup": 12,
+    "active": 6,
+    "recovery": 18,
+    "buffer": 8,
+    "enemySpeed": 1.4,
+    "enemyIntelligence": true,
+    "authoritative": true,
+    "arc": 120,
+    "roster": [
+      {
+        "hp": 2,
+        "speed": 1.4,
+        "cost": 1,
+        "range": 0.9,
+        "arc": 100,
+        "damage": 1,
+        "windup": 12,
+        "recovery": 18,
+        "cooldown": 45,
+        "perception": 5,
+        "memory": 120
+      },
+      {
+        "hp": 5,
+        "speed": 1,
+        "cost": 4,
+        "range": 1.4,
+        "arc": 120,
+        "damage": 2,
+        "windup": 24,
+        "recovery": 30,
+        "cooldown": 60,
+        "perception": 5,
+        "memory": 120
+      },
+      {
+        "hp": 2,
+        "speed": 2.4,
+        "cost": 2,
+        "range": 0.9,
+        "arc": 100,
+        "damage": 1,
+        "windup": 12,
+        "recovery": 18,
+        "cooldown": 45,
+        "perception": 5,
+        "memory": 120
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "attack": true
+    }
+  ],
+  "failure": "game-clock",
+  "originalLength": 3
+}
