@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {Campaign} from '../templates/web/campaign.mjs';
+import {decide} from '../templates/web/autoplayer.mjs';
+import {reachable} from '../templates/web/game.mjs';
+import {clear} from '../templates/web/runtime.mjs';
+import {performance} from 'node:perf_hooks';
+import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
+export function qualifySlice(seed=42){const c=new Campaign(seed),rows=[];let maxMs=0;for(let stage=0;stage<2;stage++){const initial=c.aiView(),reach=reachable(initial.map,initial.map.start);assert.ok(reach.has(initial.map.key)&&reach.has(initial.map.exit));for(let i=0;i<3000&&c.marker().status==='playing';i++){const t=performance.now();c.dispatch({kind:'tick',input:decide(c.aiView(),'tactical')});maxMs=Math.max(maxMs,performance.now()-t);const w=c.aiView();assert.ok(clear(w.map,w.p.x,w.p.y,w.c.radius));}const s=c.snapshot();assert.equal(s.world.status,'won');assert.ok(s.world.key);const balances=Object.fromEntries(s.economy.balances[0][1]);const sums={};for(const r of s.economy.ledger)for(const l of r.legs)sums[l.resource]=(sums[l.resource]??0)+l.delta;for(const [k,v] of Object.entries(balances))assert.equal(v,sums[k]??0);assert.deepEqual(Campaign.restore(s).snapshot(),s);rows.push({stage,ticks:s.world.tick,hp:s.world.p.hp,balances,kills:s.world.enemies.filter(e=>!e.hp).length,reachable:reach.size});if(!stage){c.dispatch({kind:'forge'});const before=c.snapshot();assert.throws(()=>c.dispatch({kind:'forge'}));assert.deepEqual(c.snapshot(),before);c.dispatch({kind:'advance'});assert.equal(c.aiView().c.damage,2);}}return {status:'PASS',seed,rows,maxMs,scope:'native campaign, tactical policy, two stages; not human playtest or performance gate'};}
+export function isolate(trace){const causes=[];const seen=new Map();for(const e of trace){if(e.kind==='reward'){if(seen.has(e.id)&&e.delta>0)causes.push('duplicate-reward');seen.set(e.id,e.delta);}else if(e.kind==='transfer'&&e.debit!==e.credit)causes.push('unbalanced-transfer');else if(e.kind==='restore'&&e.before!==e.after)causes.push('restore-divergence');}const unique=[...new Set(causes)];return {status:unique.length===1?'OBSERVED_VIOLATION':'INVESTIGATE',causes:unique};}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))console.log(JSON.stringify(qualifySlice(),null,2));

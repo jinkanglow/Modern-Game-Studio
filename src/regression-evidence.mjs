@@ -1,0 +1,7 @@
+import {readdirSync,readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+export const digest=b=>createHash('sha256').update(b).digest('hex');
+export const inventory=()=>readdirSync('tests').filter(x=>x.endsWith('.test.mjs')).sort();
+export function sourceDigest(){const h=createHash('sha256');function walk(p){for(const e of readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){const f=join(p,e.name);if(e.isDirectory())walk(f);else if(e.isFile())add(f);else throw Error('unsupported source entry');}}function add(f){h.update(JSON.stringify([f,digest(readFileSync(f))]));}for(const p of ['src','tests','templates','schemas','agents','skills'])walk(p);add('package.json');return h.digest('hex');}
+export function verifyRegression(r,dir='evidence/regression-v168'){if(r.schema!==2||r.sourceBefore!==sourceDigest()||r.sourceAfter!==r.sourceBefore||r.status!=='PASS')return false;const names=r.results.map(x=>x.file).sort();if(JSON.stringify(names)!==JSON.stringify(inventory()))return false;return r.results.every(x=>{const log=readFileSync(dir+'/'+x.file+'.log');const s=log.toString();const count=k=>Number(new RegExp('^# '+k+' (\\d+)$','m').exec(s)?.[1]??-1);return x.status==='PASS'&&x.code===0&&x.logDigest===digest(log)&&count('tests')===x.tests&&count('pass')===x.tests&&x.tests>0&&['fail','skipped','todo','cancelled'].every(k=>count(k)===0);});}

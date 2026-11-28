@@ -1,0 +1,13 @@
+import {performance} from 'node:perf_hooks';
+import {setTimeout as sleep} from 'node:timers/promises';
+export class GameLoop {
+ #sim; #sample; #clock; #last; #acc=0; #pending; #error; #running=false; #step; #cap; #samples=[]; #commits=[]; #capacity; #measure;
+ ticks=0; droppedMs=0; stalledMs=0; frames=0;
+ constructor(sim,{sample=()=>({}),clock=()=>performance.now(),measure=()=>performance.now(),hz=60,maxCatchUp=5,capacity=2048}={}){if(!Number.isFinite(hz)||hz<=0||hz>240||!Number.isInteger(maxCatchUp)||maxCatchUp<1||maxCatchUp>120||!Number.isInteger(capacity)||capacity<1||capacity>100000)throw Error('loop policy');this.#sim=sim;this.#sample=sample;this.#clock=clock;this.#measure=measure;this.#step=1000/hz;this.#cap=maxCatchUp;this.#capacity=capacity;}
+ #record(a,n){if(a.length===this.#capacity)a.shift();a.push(n);}
+ #track(p){if(!p)return;const start=this.#measure();this.#pending=Promise.resolve(p).then(()=>{this.#record(this.#commits,this.#measure()-start);},e=>{this.#error=e;}).finally(()=>{this.#pending=undefined;});}
+ frame(){if(this.#error)throw this.#error;const start=this.#measure(),now=this.#clock();if(!Number.isFinite(now)||now<(this.#last??now))throw Error('nonmonotonic clock');const elapsed=now-(this.#last??now);this.#last=now;this.frames++;try{if(this.#pending){this.stalledMs+=elapsed;return 0;}this.#acc+=elapsed;const max=this.#step*this.#cap;if(this.#acc>max){this.droppedMs+=this.#acc-max;this.#acc=max;}let n=0;while(this.#acc+1e-9>=this.#step&&n<this.#cap&&!this.#pending){if(this.#sim.canInput===false){this.stalledMs+=this.#acc;this.#acc=0;break;}const p=this.#sim.input(this.#sample());if(p===false){this.stalledMs+=this.#acc;this.#acc=0;break;}this.#acc=Math.max(0,this.#acc-this.#step);n++;this.ticks++;if(p!==true)this.#track(p);}if(!this.#pending)this.#track(this.#sim.poll());return n;}finally{this.#record(this.#samples,this.#measure()-start);}}
+ async drain(){await this.#pending;if(this.#error)throw this.#error;await this.#sim.flush();}
+ async run({signal,intervalMs=4,until=()=>false}={}){if(this.#running||!Number.isFinite(intervalMs)||intervalMs<=0)throw Error('run policy');this.#running=true;this.#last=undefined;try{while(!signal?.aborted&&!until()){this.frame();await sleep(intervalMs);}await this.drain();}finally{this.#running=false;}}
+ metrics(){const stats=a=>{const s=[...a].sort((x,y)=>x-y),q=p=>s.length?s[Math.ceil(s.length*p)-1]:null;return {samples:s.length,p50:q(.5),p95:q(.95),p99:q(.99),max:s.at(-1)??null};};return {ticks:this.ticks,frames:this.frames,droppedMs:this.droppedMs,stalledMs:this.stalledMs,frameMs:stats(this.#samples),commitMs:stats(this.#commits)};}
+}

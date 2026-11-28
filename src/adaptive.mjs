@@ -1,0 +1,2 @@
+import {calibrate} from '../templates/web/adaptive.mjs';import {writeFileSync} from 'node:fs';
+const rows=Array.from({length:20},(_,seed)=>calibrate(seed));const summary={accepted:rows.filter(r=>r.status==='ACCEPTED').length,durations:Object.fromEntries([300,200,150,100,60].map(d=>[d,rows.filter(r=>r.duration===d).length])),attempts:rows.reduce((n,r)=>n+r.attempts.length,0)};writeFileSync(new URL('../evidence/adaptive.json',import.meta.url),JSON.stringify({version:'2.5.0',summary,rows},null,2));console.log(summary);

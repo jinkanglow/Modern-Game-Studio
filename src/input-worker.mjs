@@ -1,0 +1,20 @@
+import {installFence,withWorkerAuthority} from './storage-fence.mjs';
+import {IntentWAL} from './intent-wal.mjs';
+import {componentCommitment} from './state-commitment.mjs';
+import {HostMonitor} from './host-stability.mjs';
+const monitor=new HostMonitor();
+import {parentPort,workerData} from 'node:worker_threads';
+import {UnifiedInput} from './unified-input.mjs';
+import {DurableIntents} from './durable-intents.mjs';
+import {commitment} from './async-intent-runtime.mjs';
+const phases=[];
+if(workerData.token)installFence(workerData.dir,workerData.token);
+const owner=withWorkerAuthority(workerData.dir,()=>new UnifiedInput(workerData.dir,workerData.options));
+let wal,appendWal;
+function recover116(){appendWal??=new IntentWAL(workerData.dir);if(appendWal.pending){const {rows,expected}=appendWal.pending;const state=owner.group(rows);if(componentCommitment(state)!==expected)throw Error('recovery commitment mismatch');appendWal.ack();}return owner.snapshot();}
+function submit116(rows,expected,fault){appendWal??=new IntentWAL(workerData.dir);appendWal.begin(rows,expected);if(fault==='wal')process.kill(process.pid,'SIGKILL');const state=owner.group(rows,{fault});if(componentCommitment(state)!==expected)throw Error('group commitment mismatch');appendWal.ack();return state;}
+
+function recoverIntents(){wal??=new DurableIntents(workerData.dir,8);for(const b of wal.rows)owner.submit(b.id,b.events,b.count);if(wal.rows.length)wal.save([]);return owner.snapshot();}
+function submitIntents(rows,expected,fault){wal??=new DurableIntents(workerData.dir,8);if(wal.rows.length||!Array.isArray(rows)||rows.length<1||rows.length>8||new Set(rows.map(b=>b.id)).size!==rows.length)throw Error('intent group');wal.save(rows);if(fault==='wal')process.kill(process.pid,'SIGKILL');const acks=[];for(const b of rows){const r=owner.submit(b.id,b.events,b.count);const ack={id:b.id,version:r.version,digest:commitment(owner.snapshot())};if(JSON.stringify(ack)!==JSON.stringify(expected[acks.length]))throw Error('commitment mismatch');acks.push(ack);if(fault==='first')process.kill(process.pid,'SIGKILL');}if(fault==='retire')process.kill(process.pid,'SIGKILL');wal.save([]);return {acks,state:owner.snapshot()};}
+parentPort.postMessage({ready:true,state:owner.snapshot()});
+parentPort.on('message',({id,method,args})=>{try{withWorkerAuthority(workerData.dir,()=>{if(method==='maintain116'){appendWal??=new IntentWAL(workerData.dir);if(appendWal.pending)throw Error('pending WAL');const t0=performance.now();if(!args[0]?.skipCompact)appendWal.compact();const t1=performance.now();const result=args[0]?.compactOnly?{}:args[0]?.productionObservation?appendWal.productionObservation():args[0]?.accountingOnly?appendWal.archiveAccounting():args[0]?.receiptOnly?appendWal.reclaimReceipt(args[0]):args[0]?.prefixOnly?appendWal.reclaimPrefix(args[0]):args[0]?.auditOnly?appendWal.auditStep(args[0]):appendWal.reclaim(...args);if(args[0]?.profile)result.workerProfile={compactMs:t1-t0,operationMs:performance.now()-t1};parentPort.postMessage({id,result});return;}if(method==='recover116'||method==='submit116'){const result=method==='recover116'?recover116():submit116(...args);parentPort.postMessage({id,result});return;}if(method==='recoverIntents'||method==='submitIntents'){const result=method==='recoverIntents'?recoverIntents():submitIntents(...args);parentPort.postMessage({id,result});return;}if(method==='phases'){parentPort.postMessage({id,result:phases});return;}if(method==='memorySample'){parentPort.postMessage({id,result:process.memoryUsage()});return;}if(method==='telemetry'){parentPort.postMessage({id,result:{memory:process.memoryUsage(),host:monitor.stop()}});return;}if(!['retryStatus','phaseMetrics','recoveryMetrics','submit','snapshot','compact','business','close'].includes(method))throw Error('method');const start=performance.now();const result=owner[method](...args);const end=performance.now();if(phases.length===4096)phases.shift();phases.push({id,method,start,end,serviceMs:end-start});parentPort.postMessage({id,result});});}catch(e){parentPort.postMessage({id,error:e.message});}});
