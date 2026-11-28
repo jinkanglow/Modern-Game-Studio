@@ -1,0 +1,4 @@
+// Permanent branches and repeatable next-dungeon supplies.
+export const equipment=Object.freeze(Object.fromEntries(Object.entries({edge:{cost:2,requires:[],damage:2},tempo:{cost:4,requires:['edge'],windup:8},armor:{cost:2,requires:[],hp:6},fortify:{cost:4,requires:['armor'],hp:7},ration:{cost:2,requires:[],temporary:true}}).map(([id,v])=>[id,Object.freeze({...v,requires:Object.freeze(v.requires)})])));
+export function attributes(owned,ration=false){return {damage:owned.includes('edge')?2:1,windup:owned.includes('tempo')?8:12,hp:(owned.includes('fortify')?7:owned.includes('armor')?6:5)+(ration?2:0)};}
+export function purchase(owned,pending,id){if(!Object.hasOwn(equipment,id))throw Error('unknown equipment');const item=equipment[id];if(item.temporary?pending:owned.includes(id))throw Error('already purchased');if(!item.requires.every(x=>owned.includes(x)))throw Error('prerequisite');return item;}

@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "tickHz",
+    "speed",
+    "enemySpeed",
+    "radius",
+    "windup",
+    "active",
+    "recovery",
+    "buffer"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "tickHz": {
+      "const": 60
+    },
+    "speed": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 10
+    },
+    "enemySpeed": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 10
+    },
+    "radius": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 0.45
+    },
+    "windup": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600
+    },
+    "active": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600
+    },
+    "recovery": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600
+    },
+    "buffer": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600
+    },
+    "arc": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 360
+    },
+    "damage": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "enemyCooldown": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60
+    },
+    "telemetry": {
+      "type": "boolean"
+    },
+    "authoritative": {
+      "type": "boolean"
+    },
+    "enemyIntelligence": {
+      "type": "boolean"
+    },
+    "roster": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "hp",
+          "speed",
+          "range",
+          "arc",
+          "damage",
+          "windup",
+          "recovery",
+          "cooldown",
+          "perception",
+          "memory",
+          "cost"
+        ],
+        "properties": {
+          "hp": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "speed": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 10
+          },
+          "range": {
+            "type": "number",
+            "minimum": 0.45,
+            "maximum": 4
+          },
+          "arc": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 360
+          },
+          "damage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "windup": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "recovery": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "cooldown": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "perception": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 12
+          },
+          "memory": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "cost": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      }
+    },
+    "mode": {
+      "enum": [
+        "escape",
+        "eliminate",
+        "survive"
+      ]
+    },
+    "duration": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 36000
+    },
+    "playerHP": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 9
+    },
+    "defense": {
+      "type": "boolean"
+    },
+    "counterplay": {
+      "type": "boolean"
+    },
+    "dodgePhysics": {
+      "type": "boolean"
+    },
+    "actionLedger": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

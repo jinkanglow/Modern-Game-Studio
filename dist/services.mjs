@@ -1,0 +1,5 @@
+export function assertHealth(hp,max=Number.MAX_SAFE_INTEGER){if(!Number.isSafeInteger(hp)||!Number.isSafeInteger(max)||max<1||hp<0||hp>max)throw Error('health invariant');}
+export function damageTransaction(target,amount,id,tick,targetId){assertHealth(target.hp);if(!Number.isSafeInteger(amount)||amount<=0||target.hp===0)throw Error('invalid damage');const before=target.hp,damage=Math.min(before,amount);target.hp-=damage;return {id,target:targetId,tick,damage,before,after:target.hp}}
+// Run-scoped ledger; identical retries are no-ops, conflicting IDs are rejected.
+export function commitDamage(ledger,target,amount,id,tick,targetId){if(typeof id!=='string'||!id||!Number.isSafeInteger(tick)||tick<0)throw Error('invalid transaction identity');const prior=ledger.find(x=>x.id===id);if(prior){if(prior.amount!==amount||prior.tick!==tick||prior.target!==targetId)throw Error('transaction conflict');return null}if(target.hp===0)return null;const tx=damageTransaction(target,amount,id,tick,targetId);ledger.push({...tx,amount});return tx}
+export function outcome(hp,completed){assertHealth(hp);return hp===0?'lost':completed?'won':'playing'}

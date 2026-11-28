@@ -1,0 +1,101 @@
+[
+  {
+    "id": "atlas.svg",
+    "file": "atlas.svg",
+    "bytes": 1260,
+    "sha256": "4cd84a62a711950c29a6523346356c7967ab46932dc1bd66fbd00abc0500ad85",
+    "origin": "original procedural generator",
+    "license": "project-owner review required",
+    "depends": []
+  },
+  {
+    "id": "attack.svg",
+    "file": "attack.svg",
+    "bytes": 219,
+    "sha256": "800f0d44936f8e8ee716bcfbd22acb0bca28a1040baa78f4ef1e2f1337dbcd6c",
+    "origin": "original procedural generator",
+    "license": "project-owner review required",
+    "depends": []
+  },
+  {
+    "id": "enemy.svg",
+    "file": "enemy.svg",
+    "bytes": 219,
+    "sha256": "c0e3f1c10e68f8a8bced22f433b0a24ad12543131e6a3e8611c502ef9dd75cbf",
+    "origin": "original procedural generator",
+    "license": "project-owner review required",
+    "depends": []
+  },
+  {
+    "id": "exit.svg",
+    "file": "exit.svg",
+    "bytes": 219,
+    "sha256": "b4db8d0f266c04e15cc50099ec9c28e18b4c24f5f239e80522c70f46cb82758b",
+    "origin": "original procedural generator",
+    "license": "project-owner review required",
+    "depends": []
+  },
+  {
+    "id": "hit.wav",
+    "file": "hit.wav",
+    "bytes": 3244,
+    "sha256": "ce9f61a53473054ecc38a08d874a0195a1bd0de4c49d23c3d81ab7fa72df489a",
+    "origin": "original procedural generator",
+    "license": "project-owner review required",
+    "depends": []
+  },
+  {
+    "id": "hurt.wav",
+    "file": "hurt.wav",
+    "bytes": 3244,
+    "sha256": "e3fe82e4c248b95a4273f40afe3bf692a343c4a3deeb37f3538c9e01d0632ed9",
+    "origin": "original procedural generator",
+    "license": "project-owner review required",
+    "depends": []
+  },
+  {
+    "id": "key.svg",
+    "file": "key.svg",
+    "bytes": 219,
+    "sha256": "711b2fa2f102f413238e07ec936507921ec52bf33090c85d025ec62de24e3f0f",
+    "origin": "original procedural generator",
+    "license": "project-owner review required",
+    "depends": []
+  },
+  {
+    "id": "key.wav",
+    "file": "key.wav",
+    "bytes": 3244,
+    "sha256": "d681c83f803b1f9d405779357e1924eaf2ce773d7fdff795456caf421089fafe",
+    "origin": "original procedural generator",
+    "license": "project-owner review required",
+    "depends": []
+  },
+  {
+    "id": "player.svg",
+    "file": "player.svg",
+    "bytes": 219,
+    "sha256": "7917ac30d9725214caec2acc52739bf4391e697a86b6426db93fd761f619e4b0",
+    "origin": "original procedural generator",
+    "license": "project-owner review required",
+    "depends": []
+  },
+  {
+    "id": "telegraph.svg",
+    "file": "telegraph.svg",
+    "bytes": 219,
+    "sha256": "7202ed2f6b86c18df9ae5a8ef8d56ca08c18ba50245541931bb077431b1c0846",
+    "origin": "original procedural generator",
+    "license": "project-owner review required",
+    "depends": []
+  },
+  {
+    "id": "win.wav",
+    "file": "win.wav",
+    "bytes": 3244,
+    "sha256": "a746b3b60d49d4e98a2567f96a69de4347b588023c83a9084a2f7c5a7667efdf",
+    "origin": "original procedural generator",
+    "license": "project-owner review required",
+    "depends": []
+  }
+]
