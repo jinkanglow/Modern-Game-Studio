@@ -1,0 +1,8 @@
+import {performance} from 'node:perf_hooks';
+import {writeFileSync} from 'node:fs';
+import {createRun,tick} from '../templates/web/runtime.mjs';
+import {decide} from '../templates/web/autoplayer.mjs';
+import {camera,queue,tiles} from '../templates/web/spatial.mjs';
+import {describe} from '../templates/web/performance.mjs';
+export function stress(){const results=[];for(const size of [25,100,250]){const times=[],counts=[];for(let i=0;i<150;i++){const c=camera(size,size,750,510,2,size/2,size/2),items=Array.from({length:size*20},(_,id)=>({id,x:(id*17%size)+.5,y:(id*31%size)+.5,r:.3,layer:id%2}));const t=performance.now(),v=tiles(c,size,size),q=queue(c,items),elapsed=performance.now()-t;if(i>=30){times.push(elapsed);counts.push({tiles:v.length,entities:q.length});}}results.push({size,inputEntities:size*20,samples:times.length,selectionMs:describe(times),counts:counts[0]});}const times=[];let ticks=0;for(let seed=0;seed<20;seed++){const s=createRun(seed);while(s.status==='playing'&&s.tick<3600){const action=decide(s,'cautious'),t=performance.now();tick(s,action);times.push(performance.now()-t);ticks++;}}return {version:'3.5.0',environment:{node:process.version,platform:process.platform,arch:process.arch},scope:'headless CPU only; excludes Canvas, GPU, policy computation and allocation of stress inputs',spatial:results,simulation:{seeds:20,ticks,ms:describe(times)},browser:'NOT_RUN',heap:{status:'NOT_RUN'}};}
+if(process.argv[1]?.endsWith('/performance.mjs')){const r=stress();writeFileSync(new URL('../evidence/performance.json',import.meta.url),JSON.stringify(r,null,2));console.log(JSON.stringify(r));}

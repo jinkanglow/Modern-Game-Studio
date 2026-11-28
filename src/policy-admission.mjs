@@ -1,0 +1,9 @@
+import {quantiles} from './runtime-stability.mjs';
+import {policies} from './workload-scheduler.mjs';
+export const profiles=['none','steady','timeline'];
+export function admitPolicies(rows,{rounds=10,ticks=1800}={}){
+ if(!Number.isInteger(rounds)||rounds<10||!Number.isInteger(ticks)||ticks<1800||!Array.isArray(rows)||rows.length!==rounds*12)return {status:'BLOCKED',reason:'incomplete long-duration evidence'};
+ const keys=new Set();for(const r of rows){const k=JSON.stringify([r.round,r.profile,r.policy]);if(keys.has(k)||!Number.isInteger(r.round)||r.round<0||r.round>=rounds||!profiles.includes(r.profile)||!policies.includes(r.policy)||typeof r.reconciled!=='boolean'||!Number.isInteger(r.physical)||r.physical<1||!Array.isArray(r.samples)||r.samples.length!==ticks||r.samples.some(s=>typeof s.first!=='boolean'||!Number.isFinite(s.cost)||s.cost<0||!Number.isFinite(s.acceptMs)||s.acceptMs<0)||!Number.isFinite(r.elapsed)||r.elapsed<0)return {status:'BLOCKED',reason:'invalid evidence'};keys.add(k);}
+ const candidates=policies.map(policy=>{const rs=rows.filter(r=>r.policy===policy);return {policy,p95:Math.max(...rs.map(r=>quantiles(r.samples.map(s=>s.cost)).p95)),p99:Math.max(...rs.map(r=>quantiles(r.samples.map(s=>s.cost)).p99)),acceptP95:Math.max(...rs.map(r=>quantiles(r.samples.map(s=>s.acceptMs)).p95)),physical:rs.reduce((a,r)=>a+r.physical,0),firstRate:Math.min(...rs.map(r=>r.samples.filter(s=>s.first).length/ticks)),correct:rs.every(r=>r.reconciled)};});
+ const eligible=candidates.filter(r=>r.correct&&r.p95<=1&&r.p99<=2&&r.firstRate>=.99);const metrics=['p95','p99','acceptP95','physical'];const frontier=eligible.filter(a=>!eligible.some(b=>b!==a&&metrics.every(k=>b[k]<=a[k])&&b.firstRate>=a.firstRate&&(metrics.some(k=>b[k]<a[k])||b.firstRate>a.firstRate)));return {status:frontier.length?'PASS':'FAIL',candidates,frontier};
+}

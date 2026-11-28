@@ -1,0 +1,11 @@
+import {CompactExperimentLedger} from './experiment-ledger-v134.mjs';
+import {hash} from './experiment-ledger.mjs';
+import {existsSync,readdirSync,readFileSync,openSync,writeFileSync,fsyncSync,closeSync,truncateSync,statSync} from 'node:fs';
+import {join} from 'node:path';
+// Single cooperative writer; pending intent protects an interrupted append.
+export class SegmentedExperimentLedger extends CompactExperimentLedger {
+ async submit(runtime,rows,counters,options){if(Buffer.byteLength(JSON.stringify({rows,counters}))>250000)throw Error("record size");return super.submit(runtime,rows,counters,options);}
+ *records(){if(readdirSync(this.root).some(x=>/^evidence-\d+\.json$/.test(x)))throw Error("legacy evidence requires migration");this.segment=1;this.count=0;this.bytes=0;const names=readdirSync(this.root).filter(x=>/^segment-\d+\.jsonl$/.test(x)).sort();for(let i=0;i<names.length;i++){if(names[i]!==this.name(i+1))throw Error('segment gap');const path=join(this.root,names[i]);if(statSync(path).size>4194304)throw Error('segment size');let raw=readFileSync(path);if(raw.length&&raw.at(-1)!==10){if(i!==names.length-1||!existsSync(this.pending))throw Error('truncated segment');const end=raw.lastIndexOf(10)+1;truncateSync(path,end);const fd=openSync(path,'r+');try{fsyncSync(fd);}finally{closeSync(fd);}raw=raw.subarray(0,end);}this.segment=i+1;this.count=0;this.bytes=raw.length;for(const line of raw.toString().split('\n').slice(0,-1)){const e=JSON.parse(line);if(hash(e.body)!==e.digest)throw Error('segment digest');if(++this.count>1024)throw Error('segment count');yield e.body;}}}
+ name(n){return `segment-${String(n).padStart(12,'0')}.jsonl`;}
+ finish(p,state){if(state.state.version!==p.version||state.timeline.tick!==p.ticks)throw Error('unexpected authority state');const record={...p,after:hash(state)},next=this.advance(record),line=JSON.stringify({body:record,digest:hash(record)})+'\n',bytes=Buffer.byteLength(line);if(bytes>262144)throw Error('record size');if(this.count>=1024||this.bytes+bytes>4194304){this.segment++;this.count=0;this.bytes=0;}const fd=openSync(join(this.root,this.name(this.segment)),'a',0o600);try{writeFileSync(fd,line);fsyncSync(fd);}finally{closeSync(fd);}this.sync();this.count++;this.bytes+=bytes;this.progress=next;}
+}
