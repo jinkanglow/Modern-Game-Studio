@@ -1,0 +1,6 @@
+// Independent segment partition oracle: classify open intervals between boundary crossings.
+export function referenceSweep(x,y,dx,dy,l,t,r,b){const cuts=[0,1];for(const [p,v,edges] of [[x,dx,[l,r]],[y,dy,[t,b]]])if(v!==0)for(const e of edges){const u=(e-p)/v;if(u>0&&u<1)cuts.push(u)}cuts.sort((a,b)=>a-b);for(let i=0;i<cuts.length-1;i++){const u=(cuts[i]+cuts[i+1])/2;if(x+dx*u>l&&x+dx*u<r&&y+dy*u>t&&y+dy*u<b)return cuts[i]}return 1}
+// Distance to circular arc or either radial segment, in world coordinates.
+export function referenceSector(o,f,R,arc,p,r){const x=p.x-o.x,y=p.y-o.y,d=Math.hypot(x,y),a=Math.atan2(f.y,f.x),h=arc*Math.PI/360;if(d>R+r)return false;if(d<=r||arc===360)return true;const dot=(x*Math.cos(a)+y*Math.sin(a))/d;if(dot>=Math.cos(h))return true;return [-h,h].some(k=>{const u=Math.cos(a+k)*R,v=Math.sin(a+k)*R,q=Math.max(0,Math.min(1,(x*u+y*v)/(R*R)));return Math.hypot(x-q*u,y-q*v)<=r+1e-12})}
+// Deletion-minimal sequence, not globally shortest. Predicate must be deterministic.
+export function reduceSequence(input,fails){if(!Array.isArray(input)||!fails(input))throw Error('not a counterexample');let out=input.slice(),checks=1;for(let i=0;i<out.length;){const next=out.filter((_,j)=>j!==i);checks++;if(fails(next)){out=next;i=0}else i++}return {input:out,checks}}
